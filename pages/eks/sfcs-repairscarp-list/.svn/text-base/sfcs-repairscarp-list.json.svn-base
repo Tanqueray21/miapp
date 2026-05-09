@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "設備維修/報廢記錄",
+  "navigationBarBackgroundColor": "#3963BC",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "select": "/components/select/select"
+
+  }
+}

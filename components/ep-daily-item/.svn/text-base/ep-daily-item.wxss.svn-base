@@ -1,0 +1,227 @@
+/* pages/epidemic/daily/daily.wxss */
+page{
+  /* background-color: #f9f9f9; */
+  padding-bottom: 10rpx;
+}
+.item{
+  width: 640rpx;
+  margin: 30rpx 55rpx 0 50rpx;
+  border: 1rpx solid #e1ecff;
+  background-color: #fff;
+  border-radius: 14px;
+  font-size: 28rpx;
+  overflow: hidden;
+}
+.item .hd{
+  position: relative;
+  font-size: 26rpx;
+  line-height: 26rpx;
+  height: 26rpx;
+  display: flex;
+  justify-content: space-between;
+  padding: 30rpx;
+}
+.item .hd .hd-name{
+  font-size: 28rpx;
+  color: #a8afc2;
+}
+.item .hd-status{
+  height: 10rpx;
+  text-align: left;
+  padding: 30rpx;
+}
+.tag{
+  border-radius: 8rpx;
+  padding: 10rpx;
+  font-size: 24rpx;
+  margin-right: 40rpx;
+  font-size: 28rpx;
+}
+.warn-col-tag{
+  color: #d43030 !important;
+  background-color:#fef0f0 ;
+  border: 1rpx solid #fde2e2;
+}
+.ongoing-col-tag{
+  color: #409eff !important;
+  background-color:#ecf5ff ;
+  border: 1rpx solid #d9ecff;
+}
+.green-col-tag{
+  color: #67c23a !important;
+  background-color:#f0f9eb ;
+  border: 1rpx solid #e1f3d8;
+}
+.grey-col-tag{
+  color: #909399 !important;
+  background-color:#f4f4f5 ;
+  border: 1rpx solid #e9e9eb;
+}
+.default-col{
+  color: #2a82e4 !important;
+}
+.warn-col{
+  color: #d43030 !important;
+}
+.grey-col{
+  color: #808080 !important;
+}
+.green-col{
+  color:#07c160!important;
+}
+.warn-bg{
+  background-color:  #f56c6c !important;
+}
+.grey-bg{
+  background-color:  #909399 !important;
+}
+.green-bg{
+  background-color: #67c23a !important;
+}
+.default-bg{
+  background-color:  #409eff !important;
+}
+.yellow-bg{
+  background-color: #e6a23c !important;
+}
+.health-code{
+  position:absolute;
+  right: -40rpx;
+  top: 30rpx;
+  width: 160rpx;
+  height: 32rpx;
+  text-align: center;
+  line-height: 32rpx;
+  font-size: 24rpx;
+  color: #fff;
+  background-color: #808080;
+  transform: rotate(45deg);
+  font-weight: bold;
+}
+.item .main{
+  padding: 0 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items:center;
+  height: 120rpx;
+  font-size: 40rpx;
+}
+.item .main .bold{
+  font-weight: bold;
+  color: #717d9b;
+}
+.item  .city-bold{
+  font-weight: bold;
+  color: #2b3c6a;
+  overflow: hidden;
+  text-overflow:ellipsis;
+  white-space: nowrap;
+  width: 380rpx;
+  font-size: 32rpx;
+  padding: 0 30rpx;
+  /* -webkit-box-orient: vertical;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; 
+  -webkit-box-flex: 2; */
+}
+
+.item .ft{
+  display: flex;
+  justify-content: space-around;
+  align-items:center;
+  height: 80rpx;
+  border-top: 1rpx solid #e1ecff;
+}
+.item .ft view{
+  flex:1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+}
+.item .ft view:nth-of-type(1){
+  color: #fff;
+  background: cornflowerblue;
+}
+.item .ft view:nth-of-type(2){
+  background: #fff;
+}
+.add-item{
+  width: 640rpx;
+  height: 280rpx;
+  background-color: #fff;
+  margin: 30rpx 55rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid #dbdbdb;
+  border-radius: 24rpx;
+}
+
+
+
+.item .steps{
+  display: flex;
+  justify-content: space-around;
+  font-size: 24rpx;
+  margin:30rpx 30rpx 0 30rpx;
+}
+.item .steps .step{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #999999;
+}
+.item .steps .line{
+  width: 60rpx;
+  height: 10rpx;
+  background-color: #ebebeb;
+  margin-top: 20rpx;
+}
+.item .steps .line-on{
+  background-color: #3892f8;
+}
+.item .steps  .title-on{
+  color: #3892f8;
+}
+.item .steps .dot{
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 50%;
+  background-color: #e4e4e4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.item .steps .dot .dot-in{
+  display: inline-block;
+  width: 35rpx;
+  height: 35rpx;
+  line-height: 35rpx;
+  border-radius: 50%;
+  text-align: center;
+  border:1rpx solid #d5d5d5;
+  background-color: #eaeaea;
+  color: #999999;
+}
+.item .steps .dot1{
+  background-color: #d0e2f9;
+}
+.item .steps .dot1 .dot-in{
+  border: 1rpx solid #3892f8;
+  background-color: #fff;
+  color: #3892f8;
+}
+.item .steps .dot2{
+  background-color: #d4e6fc;
+}
+.item .steps .dot2 .dot-in{
+  border: 1rpx solid #3892f8;
+  background-color: #3892f8;
+  color: #fff;
+}
+.item .prevention-name{
+  font-weight: bold;
+  margin: 0 30rpx;
+  color: #999999;
+}

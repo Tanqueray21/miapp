@@ -1,0 +1,136 @@
+/* pages/epidemic/daily/daily.wxss */
+page{
+  /* background-color: #f9f9f9; */
+  margin-bottom: 40rpx;
+}
+.btns{
+  text-align: left;
+}
+.new-out-btn{
+  margin: auto 50rpx;
+  background-color:#2a82e4 !important;
+  font-size: 28rpx !important;
+}
+.item{
+  width: 640rpx;
+  margin: 30rpx 55rpx 0 50rpx;
+  border: 1rpx solid #e1ecff;
+  background-color: #fff;
+  border-radius: 14px;
+  font-size: 28rpx;
+  overflow: hidden;
+}
+.item .hd{
+  position: relative;
+  font-size: 26rpx;
+  line-height: 26rpx;
+  height: 26rpx;
+  display: flex;
+  justify-content: space-between;
+  padding: 30rpx;
+}
+.item .hd .hd-name{
+  font-size: 28rpx;
+  color: #a8afc2;
+}
+.item .hd .hd-status{
+  margin-right: 55rpx;
+  font-weight: bold;
+}
+.default-col{
+  color: #2a82e4 !important;
+}
+.warn-col{
+  color: #d43030 !important;
+}
+.grey-col{
+  color: #808080 !important;
+}
+.green-col{
+  color:#07c160!important;
+}
+.warn-bg{
+  background-color:  #f56c6c !important;
+}
+.grey-bg{
+  background-color:  #909399 !important;
+}
+.green-bg{
+  background-color: #67c23a !important;
+}
+.default-bg{
+  background-color:  #409eff !important;
+}
+.yellow-bg{
+  background-color: #e6a23c !important;
+}
+.health-code{
+  position:absolute;
+  right: -40rpx;
+  top: 20rpx;
+  width: 152rpx;
+  height: 32rpx;
+  text-align: center;
+  line-height: 32rpx;
+  font-size: 24rpx;
+  color: #fff;
+  background-color: #808080;
+  transform: rotate(45deg);
+  font-weight: bold;
+}
+.item .main{
+  padding: 0 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items:center;
+  height: 140rpx;
+  font-size: 40rpx;
+}
+.item .main .bold{
+  font-weight: bold;
+  color: #717d9b;
+}
+.item .main .city-bold{
+  font-weight: bold;
+  color: #2b3c6a;
+  overflow: hidden;
+  text-overflow:ellipsis;
+  /* white-space: nowrap; */
+  width: 380rpx;
+  font-size: 28rpx;
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; 
+  -webkit-box-flex: 2;
+}
+.item .ft{
+  display: flex;
+  justify-content: space-around;
+  align-items:center;
+  height: 80rpx;
+  border-top: 1rpx solid #e1ecff;
+}
+.item .ft view{
+  flex:1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+}
+.item .ft view:nth-of-type(1){
+  color: #fff;
+  background: cornflowerblue;
+}
+.item .ft view:nth-of-type(2){
+  background: #fff;
+}
+.add-item{
+  width: 640rpx;
+  height: 280rpx;
+  background-color: #fff;
+  margin: 30rpx 55rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid #dbdbdb;
+  border-radius: 24rpx;
+}

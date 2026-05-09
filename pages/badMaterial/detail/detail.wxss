@@ -1,0 +1,29 @@
+/* pages/badMaterial/detail/detail.wxss */
+.l-form-label-class{
+  color: #333;
+  font-weight: bold;
+  min-width: 220rpx !important;
+  overflow-x: hidden;
+}
+
+.submit {
+  margin: 20rpx 0 50rpx;
+  padding: 0 10rpx;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow-y: hidden;
+  text-align: center;
+}
+
+/* .select-content {
+  margin-left: 25rpx;
+  width: 70%;
+} */
+
+.select {
+  width: 80%;
+}

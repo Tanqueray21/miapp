@@ -1,0 +1,9 @@
+<l-card type="primary" plaintext="{{true}}" l-class="lclass" wx:for="{{history}}" wx:key="index">
+  <view class="content">
+    <view style="width:100%;">
+      <view><text>保管人:{{item.ASSIGNED_TO_NAME}}</text></view>
+      <view><text>区域:{{item.LOCATION}}</text></view>
+      <view><text>异动时间: {{item.DATE_EFFECTIVE}}</text></view>
+    </view>
+  </view>
+</l-card>

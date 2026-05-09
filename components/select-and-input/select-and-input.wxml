@@ -1,0 +1,13 @@
+<view class="select-box">
+  <view class="select-current" catchtap="openClose">
+    <input class="current-name" value="{{current.id}}"  bind:change="changeInput" placeholder="請輸入或選擇"/>
+  </view>
+  <scroll-view scroll-y="true" class="option-list" wx:if="{{isShow}}" catchtap="optionTap" catchtouchmove="true">
+    <text class="option"
+      wx:for="{{result}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      data-name="{{item.name}}">{{item.name}}
+    </text>
+  </scroll-view>
+</view>

@@ -1,0 +1,125 @@
+<!--pages/epidemic/outing/outingdetail/outingdetail.wxml-->
+<page-meta page-style="overflow: {{visible ? 'hidden' : 'visible'}}" />
+<mp-toptips msg="{{error}}" type="error" show="{{error}}"></mp-toptips>
+<mp-form id="form" rules="{{rules}}" models="{{formData}}" >
+    <mp-cells title="" >
+        <!-- <mp-cell show-error prop="companyType" title="公司归属" ext-class="weui-cell_select weui-cell_select-after font-size28 star">
+            <picker bindchange="bindPickChange" data-field="companyType" data-arr='companyTypeArr' value="{{companyTypeIndex}}" range="{{companyTypeArr}}">
+                <view class="weui-select">{{companyTypeArr[companyTypeIndex]}}</view>
+            </picker>
+        </mp-cell> -->
+        <mp-cell show-error prop="building" title="工作楼栋" ext-class="weui-cell_select weui-cell_select-after font-size28 star">
+            <picker bindchange="bindPickChange" data-field="building" data-arr='buildingArr' value="{{buildingIndex}}" range="{{buildingArr}}">
+                <view class="weui-select">{{buildingArr[buildingIndex]}}</view>
+            </picker>
+        </mp-cell>
+        <mp-cell show-error prop="floor" title="工作楼层" ext-class="weui-cell_select weui-cell_select-after font-size28 star">
+            <picker bindchange="bindPickChange" data-field="floor" data-arr='floorArr' value="{{floorIndex}}" range="{{floorArr}}">
+                <view class="weui-select">{{floorArr[floorIndex]}}</view>
+            </picker>
+        </mp-cell>
+        <mp-cell show-error prop="ifDorm" title="是否住宿" ext-class="weui-cell_select weui-cell_select-after font-size28 star">
+            <picker bindchange="bindPickChange" data-field="ifDorm" data-arr='dormTypeArr'  value="{{ifDormIndex}}" range="{{dormTypeArr}}" range-key="value">
+                <view class="weui-select">{{dormTypeArr[ifDormIndex].value}}</view>
+            </picker>
+        </mp-cell>
+        <mp-cell show-error prop="dorm" title="宿舍号" ext-class="font-size28" wx:if="{{dormTypeArr[ifDormIndex].value=='是'}}">
+            <input bindinput="formInputChange" data-field="dorm" value="{{dorm}}" class="weui-input" placeholder="如有住宿，请填写宿舍号" />
+        </mp-cell>
+        <mp-cell show-error prop="destination" title="目的地省市区" ext-class="font-size28 star">
+            <picker data-field="destination" mode="region" value="{{destination}}"  bindchange="bindRegionChange">
+                <view class="weui-input">{{destination}}</view>
+            </picker>
+        </mp-cell>
+        <mp-cell show-error prop="D_street" title="目的镇/街" ext-class="font-size28">
+            <input bindinput="formInputChange" data-field="D_street" value="{{D_street}}" class="weui-input" placeholder="" />
+        </mp-cell>
+        <mp-cell show-error prop="D_community" title="目的村/小区" ext-class="font-size28">
+            <input bindinput="formInputChange" data-field="D_community" value="{{D_community}}" class="weui-input" placeholder="" />
+        </mp-cell>
+        <view class="font-size28 cell-item cell-title">途径或者停留地区</view>
+        <view wx:for="{{WayToRegion}}" wx:key="index" wx:for-item="item" >
+          <mp-slideview show="{{false}}" buttons="{{slideButtons}}" bindbuttontap="slideButtonTap" data-index="{{index}}">
+            <mp-cell show-error  title="途径地省市区" ext-class="font-size28">
+                <picker data-field="WayToRegion" data-index="{{index}}" mode="region" value="{{item}}"  bindchange="bindRegionChange">
+                    <view class="weui-input">{{item}}</view>
+                </picker>      
+					      <view slot="footer"><mp-icon catchtap="slideButtonTap" data-index="{{index}}" type="field" icon="delete" color="#d43030" size="{{22}}"></mp-icon></view>
+            </mp-cell>
+          </mp-slideview>
+        </view>
+        <view class="cell-item"><mp-icon type="field" icon="add" color="black" size="{{22}}" bindtap="addRegion"></mp-icon></view>
+
+        <mp-cell show-error prop="outingMode" title="出行方式" ext-class=" weui-cell_select weui-cell_select-after font-size28">
+            <picker bindchange="bindPickChange" data-field="outingMode" data-arr='outingModeArr'  value="{{outingModeIndex}}" range="{{outingModeArr}}">
+                <view class="weui-select">{{outingModeArr[outingModeIndex]}}</view>
+            </picker> 
+        </mp-cell>
+        <mp-cell show-error prop="planOutTime" title="计划出行日" ext-class="font-size28 star">
+            <picker data-field="planOutTime" mode="date" value="{{planOutTime}}" start="{{nowDate}}" end="2025-12-31" bindchange="bindDateChange">
+                <view class="weui-input">{{planOutTime}}</view>
+            </picker>
+        </mp-cell>
+        <mp-cell show-error prop="planBackTime" title="计划返顺日" ext-class="font-size28 star">
+            <picker data-field="planBackTime" mode="date" value="{{planBackTime}}" start="{{planOutTime?planOutTime:nowDate}}" end="2025-12-31" bindchange="bindDateChange">
+                <view class="weui-input">{{planBackTime}}</view>
+            </picker>
+        </mp-cell>
+        <mp-cell show-error prop="out_reason" title="出行事由" ext-class="font-size28">
+            <input bindinput="formInputChange" data-field="out_reason" value="{{out_reason}}" class="weui-input" placeholder="" />
+        </mp-cell>
+        <mp-cell show-error prop="ifRead"  ext-class="font-size28">
+          <checkbox-group class="group" bindchange="checkboxChange">
+            <view class="label-1" wx:for="{{checkboxItems}}" wx:key="value">
+              <label>
+                <checkbox value="{{item.name}}" checked="{{item.checked}}"></checkbox>
+                <text class="label-1-text">请阅读<text class="blue">《出行承诺书》</text>，并且签名确认</text>
+              </label>
+            </view>
+          </checkbox-group>
+        </mp-cell>
+        
+    </mp-cells>
+
+      <view class="sign">
+            <image src="{{signImgUrl}}" alt=""></image>
+            <button  class="mini-btn" type="default" size="mini" bindtap="goToSign" hover-class="none">点击签名</button>
+      </view>
+      <mp-halfScreenDialog show="{{typeS}}"  closabled="{{true}}" maskClosable="{{true}}">
+          <view slot="title" style="text-align: center;">请阅读<text class="blue">《出行承诺书》</text>后，在此确认签名</view>
+          <view slot="desc" class="my-sign">
+            <canvas id="canvas" type="2d" class="canvas" disable-scroll="true" 
+            bindtouchstart="canvasStart" bindtouchmove="canvasMove" bindtouchend="canvasEnd" touchcancel="canvasEnd" 
+            binderror="canvasIdErrorCallback" ></canvas>
+          </view>
+          <view slot="footer" style="display: flex; justify-content: space-around;">
+            <button slot="footer"  type="warn" class="weui-btn" bindtap="cleardraw">清除签名</button>
+            <button slot="footer"  type="primary" class="weui-btn" capture-bind:tap="confirmSign">确认签名</button>
+          </view>
+      </mp-halfScreenDialog>
+      <mp-halfScreenDialog show="{{typeT}}"  closabled="{{false}}" maskClosable="{{false}}">
+          <view slot="title" style="text-align: center;">疫情防控期间个人出行承诺书</view>
+          <view slot="desc" class="my-dialog">
+              <scroll-view scroll-y class="my-dialog">
+                    <view class="section" style="text-indent:24px">当前，疫情防控形势严峻复杂，人员出行及流动将大大增加疫情风险，MSL防控指挥中心倡议：减少不必要出行，减少人员聚集，减少在途风险，确保疫情不因个人行为扩散。
+            疫情防控，人人有责，做为顺达人，尽自己一份微薄之力，本人承诺：</view>
+                    <view class="section">一、本人承诺遵守、配合政府及公司的疫情防控要求，如违反疫情防控规定，由我本人承担相应法律责任及赔偿公司由此产生的损失</view>
+                    <view class="section">二、本人承诺出行期间做好个人防疫措施；</view>
+                    <view class="section">三、本人承诺如出行地区出现疫情风险，需推迟返顺或隔离留观，期间使用个人的年休假、补休假、事假等，核酸检测、留观期间一切安排及费用自理；</view>
+                    <view class="section">四、本人承诺返顺（如有要求）、返岗前依公司流程向部门及公司负责人报备自己的粤康码、行程码，核酸检测证明（如有要求），确认无健康异常后返岗；</view>
+                    <view class="section">五、本人承诺返顺返岗后进行自主健康管理，密切关注自己及家人健康状况，一旦出现发烧、咳嗽等症状，自觉及时到医院发热门诊就医，并第一时间向部门负责人及疫情防控小组报备（旅居史、接触史等）；</view>
+                    <view class="section">六、本人承诺不信谣、不传谣，理性科学防疫。</view>
+              </scroll-view>
+    
+            
+          </view>
+          <view slot="footer">
+            <button slot="footer" wx:if="{{time!=0}}" type="default" class="weui-btn">确认(还剩{{time}}秒)</button>
+            <button slot="footer" wx:else type="primary" class="weui-btn" capture-bind:tap="confirmDialog">确认</button>
+          </view>
+      </mp-halfScreenDialog>
+      <view class="btns">
+        <button class="submit" type="primary" bindtap="submitForm">保存</button>
+        <button class="submit" type="primary" bindtap="toSign">送签</button>
+      </view>
+</mp-form> 

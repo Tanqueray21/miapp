@@ -1,0 +1,16 @@
+/* pages/epidemic/vaccination/vaccdetail/vaccdetail.wxss */
+.submit{
+  position: absolute;
+  bottom: 50rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color:#2a82e4 !important;
+}
+.star .weui-label:before {
+  content: '* ';
+  color: red;
+}
+.star .weui-uploader__title:before {
+  content: '* ';
+  color: red;
+}

@@ -1,0 +1,54 @@
+/* pages/epidemic/daily/dailydetail/dailydetail.wxss */
+.btns{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.submit{
+  margin: 100rpx auto;
+  background-color:#2a82e4 !important;
+}
+.cell-item{
+  text-align: center;
+  height: 100rpx;
+  line-height: 100rpx;
+  vertical-align: middle;
+  width: 100%;
+  border-top: #f5f5f5 1rpx solid;
+  margin: 0 30rpx;
+}
+.cell-title{
+  text-align: left;
+}
+.cell-title-blue{
+  text-align: left;
+  color:#2a82e4;
+  font-size: 34rpx;
+  font-weight: bold;
+  margin: 20rpx 30rpx;
+}
+.tips{
+  margin:  15rpx auto;
+}
+.default-col{
+  color: #2a82e4 !important;
+}
+.warn-col{
+  color: #d43030 !important;
+}
+.black-col{
+  color: #000 !important;
+}
+
+picker[disabled] ,input[disabled] {
+  color: #cccccc !important;
+}
+
+.star .weui-label:before {
+  content: '* ';
+  color: red;
+}
+.star .weui-uploader__title:before {
+  content: '* ';
+  color: red;
+}

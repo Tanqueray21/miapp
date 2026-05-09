@@ -1,0 +1,27 @@
+<!--pages/eks/fixture-in-out/fixture-in-out.wxml-->
+<view >
+<l-form> 
+  <l-form-item label="設備編號" name="serial_number" l-form-label-class="l-form-label-class" >
+    <view class="scanView">
+     <l-input id="dept" label-width="170" hide-label show-row="{{false}}" bind:lininput="serialNumberKeyIn" value="{{SERIAL_NUMBER}}" 
+    l-input-class="l-input-class"/> 
+      <image class="pic" src="/images/scan.png" bindtap='scanSerialNumber' mode='widthFix'></image>  
+    </view>
+  </l-form-item>
+  
+ <l-form-item label="儲位編號" name="storage_location" l-form-label-class="l-form-label-class" >
+    <view class="scanView">
+     <l-input id="storage_location" label-width="170" hide-label show-row="{{false}}" bind:lininput="storageLocationIn" value="{{STORAGE_LOCATION}}" 
+    l-input-class="l-input-class"/>
+      <image class="pic" src="/images/scan.png" bindtap='scanStorageLocation' mode='widthFix'></image>  
+    </view>
+  </l-form-item>
+  </l-form> 
+  <view class="submit" >
+  <l-button bind:tap="inStorage" width="150" style="margin-top:30rpx" size="large">
+     <text decode = "{{true}}">入   庫</text></l-button>
+  <l-button bind:tap="outStorage"  class='out_btn' width="150" style="margin-top:30rpx" size="large">
+    <text decode = "{{true}}">出  庫</text></l-button>
+</view> 
+
+</view>

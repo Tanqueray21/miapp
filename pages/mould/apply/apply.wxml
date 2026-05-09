@@ -1,0 +1,15 @@
+<block wx:for="{{productData}}" wx:key="pIndex">
+	<view class="l-md-box">
+		<view class="l-md-dot"></view>
+		<view class="l-md-title">{{item.NAME}}</view>
+	</view>
+
+	<l-grid row-num="2">
+		<block wx:for="{{item.DATA}}" wx:key="Index" wx:for-item="items" wx:for-index="indexs">
+			<l-grid-item key="{{indexs+1}}" slot="{{indexs+1}}" data-item="{{items}}" bind:tap="toNext">
+				<image class="pic" src="{{items.DESCRIPTION}}"></image>
+				<view class="text">{{items.LOOKUP_CODE}}</view>
+			</l-grid-item>
+		</block>
+	</l-grid>
+</block>

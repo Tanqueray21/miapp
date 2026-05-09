@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "待復盤資料",
+  "navigationBarBackgroundColor": "#3963BC",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "select": "/components/select/select",
+    "l-loading": "/miniprogram_npm/lin-ui/loading/index"
+  }
+}

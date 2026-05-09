@@ -1,0 +1,53 @@
+<view class="page">
+    <view class="page__bd">
+        <view class="weui-tab">
+            <view class="weui-navbar">
+                <block wx:for="{{tabs}}" wx:key="*this">
+                    <view id="{{index}}" class="weui-navbar__item nav-item {{activeIndex == index ? ' nav-item-on' : ''}}" bindtap="tabClick" hover-class="none">
+                        <view class="weui-navbar__title nav-title">{{item}}</view>
+                    </view>
+                </block>
+            </view>
+            <view class="weui-tab__panel">
+                <view class="weui-tab__content tab-content" hidden="{{activeIndex != 0}}">
+                  <view class="btns">
+                    <button class="new-out-btn" size="mini" type="primary" catchtap="newOuting">新增出行申请</button>
+                  </view>
+                  <ep-list-item itemList="{{outItemList}}"  bindtoDetail="toOutDetail" bindcancelSign="cancelSign" bindtoSign="toSign" bindshowSignProgress="showSignProgress" bindshowErrMessage="showErrMessage"></ep-list-item>
+                </view>
+                <view class="weui-tab__content tab-content" hidden="{{activeIndex != 1}}">
+                  <ep-backlist-item itemList="{{backItemList}}"  bindtoBackDetail="toBackDetail" bindcancelSign="cancelSign" bindtoSign="toSign" bindshowSignProgress="showSignProgress" bindshowErrMessage="showErrMessage"></ep-backlist-item>
+                </view>
+                <view class="weui-tab__content tab-content" hidden="{{activeIndex != 2}}">
+                  <!-- <picker bindchange="bindPickChange" data-field="btnIndex"  data-arr='btnArr' value="{{btnIndex}}" range="{{btnArr}}">
+                    <view  class="switch-title"><mp-icon type="field" icon="transfer2" color="#717d9b" size="{{24}}" class="icon"></mp-icon>{{btnArr[btnIndex]}}</view>
+                  </picker> -->
+                  <view hidden="{{btnIndex!=0}}">
+                    <ep-backworklist-item  itemList="{{backWorkItemList}}"  bindtoBackWorkDetail="toBackWorkDetail" bindcancelSign="cancelSign" bindtoSign="toSign" bindshowSignProgress="showSignProgress" bindshowErrMessage="showErrMessage"></ep-backworklist-item>
+                  </view>
+                  <view hidden="{{btnIndex!=1}}">
+                    <ep-daily-item itemList="{{dailyItemList}}"  bindtodailyDetail="todailyDetail" bindcancelSign="dailyCancelSign" bindtoSign="dailyToSign" bindtoBackWorkDetail="dailytoBackWorkDetail"></ep-daily-item>
+                  </view>
+                </view>
+                
+            </view>
+        </view>
+    </view>
+</view>
+
+<mp-dialog title="审批记录" show="{{showProcess}}" bindbuttontap="tapDialogButton" buttons="{{[ {text: '确认'}]}}">
+    <view wx:if="{{steps.length==0}}">暂无审批记录</view>
+    <block  wx:for="{{steps[0].INFO}}" wx:key="index"  wx:for-index="index" wx:for-item="step">
+    <view class="process">
+      <view class="process-approver">{{step.APPROVER}}</view>
+      <view class="process-status">
+        <text wx:if="{{step.STATUS=='Waiting'}}" class="tag ongoing-col-tag">审核中</text>
+        <text wx:if="{{step.STATUS=='Rejected'}}" class="tag warn-col-tag">不通过</text>
+        <text wx:if="{{step.STATUS=='Approved'}}" class="tag green-col-tag">审核通过</text>
+        <text wx:if="{{step.STATUS=='New' || step.STATUS=='Cancel' ||!step.STATUS}}" class="tag grey-col-tag">待送签</text>
+      </view>
+    </view>
+    <view wx:if="{{step.STATUS=='Rejected'}}" class="process-remark">备注：<text wx:if="{{step.STATUS=='Rejected'}}" >{{step.COMMENTS}}</text></view>
+    </block>
+</mp-dialog>
+

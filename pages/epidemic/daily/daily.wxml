@@ -1,0 +1,9 @@
+<!--pages/epidemic/daily/daily.wxml-->
+<wxs src="../../../wxs/index.wxs" module="filter" />
+<view class="btns">
+  <button class="new-out-btn" size="mini" type="primary" catchtap="newDaily">新增综合防疫</button>
+</view>
+<ep-daily-item itemList="{{itemList}}"  bindtodailyDetail="todailyDetail" bindcancelSign="cancelSign" bindtoSign="toSign" bindtoBackWorkDetail="toBackWorkDetail"></ep-daily-item>
+<!-- <navigator url="/pages/epidemic/daily/dailydetail/dailydetail" class="add-item">
+       <mp-icon type="field" icon="add" color="black" size="{{45}}"></mp-icon>
+</navigator> -->

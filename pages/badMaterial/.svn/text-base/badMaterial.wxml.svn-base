@@ -1,0 +1,33 @@
+<!--pages/badMaterial.wxml-->
+<!-- <text>pages/badMaterial.wxml</text> -->
+
+<l-grid>
+   <l-grid-item id="new" key="1" slot="1" bind:tap="goToPage" wx:if="{{isPL}}">
+      <image class="pic" src="/images/new.png"></image>
+      <view class="text">新建</view>
+   </l-grid-item>
+   <l-grid-item id="draft" key="2" slot="2" bind:tap="goToPage" wx:if="{{isPL}}">
+      <image class="pic" src="/images/draft.png"></image>
+      <view class="text">草稿</view>
+   </l-grid-item>
+   <l-grid-item id="qe" key="3" slot="3" bind:tap="goToPage" wx:if="{{isQE}}">
+      <image class="pic" src="/images/audit.png"></image>
+      <view class="text">QE审核</view>
+   </l-grid-item>
+   <l-grid-item id="sqe" key="4" slot="4" bind:tap="goToPage" wx:if="{{isSQE}}">
+      <image class="pic" src="/images/audit.png"></image>
+      <view class="text">SQE审核</view>
+   </l-grid-item>
+   <l-grid-item id="query" key="5" slot="5" bind:tap="goToPage">
+      <image class="pic" src="/images/search.png"></image>
+      <view class="text">查询</view>
+   </l-grid-item>
+   <l-grid-item id="admin" key="6" slot="6" bind:tap="goToPage" wx:if="{{isAdmin}}">
+      <image class="pic" src="/images/admin.png"></image>
+      <view class="text">管理</view>
+   </l-grid-item>
+   <!-- <l-grid-item id="5" key="5" slot="5" bind:tap="goToPage" wx:if="{{isDormManager}}">
+      <image class="pic" src="/images/done.png"></image>
+      <view class="text">单据处理</view>
+   </l-grid-item> -->
+</l-grid>

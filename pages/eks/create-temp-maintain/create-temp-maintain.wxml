@@ -1,0 +1,94 @@
+<!--pages/eks/create-temp-maintain/create-temp-maintain.wxml-->
+<view >
+<l-form> 
+  <l-form-item label="設備編號" name="serial_number" l-form-label-class="l-form-label-class" >
+    <view class="assetNoContent">
+     <l-input id="dept" label-width="170" hide-label show-row="{{false}}" bind:lininput="changeSerialNumber" value="{{header.SERIAL_NUMBER}}" 
+    l-input-class="l-input-class"/>
+      <image class="pic" src="/images/scan.png" bindtap='scanCode'  mode='widthFix'></image>  
+    </view>
+  </l-form-item>
+  <l-form-item label="設備名稱" name="DATE" label-width="250rpx">
+    <l-input hide-label id="" value="{{header.MACHINE_NAME}}" bind:lininput="changeMachineName">
+    </l-input>
+  </l-form-item>
+  <l-form-item label="設備地址" name="DATE" label-width="250rpx">
+    <picker style="padding-left:26rpx;"   value="{{header.LOCATION}}" bindchange="locationChange"
+      range="{{locationList}}">
+      <view class="tui-picker-detail">
+          {{header.LOCATION}}
+      </view>
+    </picker>
+  </l-form-item>
+
+  <l-calendar show="{{calendar.showCalendar}}" default-date="{{calendar.minDate}}" min-date="{{calendar.minDate}}" max-date="{{calendar.maxDate}}" bind:linconfirm="onChangeDate" />
+  <l-form-item label="保養日期" name="DATE" label-width="250rpx">
+    <l-input hide-label id="EHS_DATE" value="{{header.MAINTAIN_DATE}}" disabled bindtap="showDatePicker">
+      <l-icon slot="right" name="down" size="30"></l-icon>
+    </l-input>
+  </l-form-item>
+  <l-form-item label="保養部門" name="maintai_dept" label-width="250rpx">
+    <picker style="padding-left:26rpx;"   value="{{picker.deptIndex}}" bindchange="maintainDeptChange"  range-key="NAME"
+      range="{{deptList}}">
+      <view class="picker" style="float: left;">
+          {{deptList[picker.deptIndex].NAME}}
+      </view>
+    </picker>
+  </l-form-item>
+  <l-form-item label="保  養  人" name="maintain_empno" label-width="250rpx" l-form-label-class="l-form-label-class" >
+    <picker style="padding-left:26rpx;"   value="{{picker.empIndex}}" bindchange="maintainUserChange"  range-key="FULL_NAME"
+      range="{{employeeList}}">
+      <view class="picker" style="float: left;">
+          {{employeeList[picker.empIndex].FULL_NAME}}
+      </view>
+    </picker>
+  </l-form-item>
+ 
+ <!--保養項目-->
+  <view style="display: flex;align-items: center; min-height: 48px;"> 
+    <view  style="float: left;vertical-align: middle;min-width: 220rpx !important;">
+    <view style="display: block;padding-left:20rpx;">
+    <view style='color: gray;'>保養項目</view>
+    </view>
+    </view>
+
+    <view style="float: left;padding-left: 8rpx;">
+      <view   wx:for="{{maintainItem}}" wx:key="index" wx:for-item="item">
+        <view >
+          {{maintainItem[index] }}
+        </view>
+    </view>
+  </view>
+</view>
+<view style="clear: both;border-bottom:solid 1rpx #eee;"></view>
+<l-form-item label="備       註" name="remark" label-width="250rpx" l-form-label-class="l-form-label-class" >
+    <l-input hide-label id="" value="{{header.REMARK}}"  bind:lininput="changeRemark">
+    </l-input>
+  </l-form-item>
+
+
+  </l-form> 
+ <view class="submit" style="width:750rpx" >
+    <l-button bind:tap="setMaintainItem" style="margin-top:30rpx;margin-right: 50px; margin-left: 30px;" size="medium">編輯保養項目</l-button>
+  <l-button bind:tap="submit"  size="medium">提交</l-button>
+  </view>
+
+<!--添加保養項-->
+  <l-popup show="{{popupShow}}">
+  <view style="width:750rpx">
+  <view class="popup-view" >
+    <view >設置保養項目</view>
+    <view  wx:for="{{maintainItem}}" wx:key="index">
+     <l-input style="float: left;width:90%"  label=" 項{{index+1}}：" label-width="120"
+     bind:lininput="changeMaintainItem"  id="{{index}}" value="{{maintainItem[index]}}" 
+    l-input-class="l-input-class"/>
+    <l-icon  class="delete-icon" name="delete" id="{{index}}" bind:tap="deleteItems"></l-icon>
+    <view style="clear: both;"></view>
+    </view>
+    <l-button bind:tap="upload" style="margin-top:30rpx;margin-right: 50px; margin-left: 30px;" size="medium" bind:tap="addItems"> 添加保養項<l-icon  name="add" ></l-icon></l-button>
+    <l-button bind:tap="sureMaintainItems" style="margin-top:30rpx" size="medium">確認</l-button>
+  </view> 
+  </view>
+  </l-popup>
+</view>
+

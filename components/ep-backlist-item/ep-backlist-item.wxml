@@ -1,0 +1,50 @@
+<wxs src="../../wxs/index.wxs" module="filter" />
+<block wx:for="{{itemList}}" wx:key="ID"  wx:for-index="index" wx:for-item="item">
+    <view class="ep-backlist-item"  data-index="{{index}}">
+        <view class="hd">
+          <view class="font-size24">出行单 {{item.DOCNO}}</view>
+          <!-- <view class="font-size24" bindtap="expandBack" data-index="{{index}}">
+            显示返顺申请  <mp-icon icon="photo-wall" color="#717D9B" size="{{backShow?18:14}}"></mp-icon>
+          </view> -->
+        </view>
+        <view class="hd-status">
+              <text wx:if="{{item.BACK_STATUS=='WAITING'}}" class="ongoing-col-tag tag">返顺申请审核中</text>
+              <mp-icon wx:if="{{item.BACK_STATUS=='REJECTED'}}" catchtap="showErrMessage" type="field" icon="info" color="#de5c5c" size="{{24}}" class="icon" data-item="{{item}}" data-index="{{index}}"></mp-icon>
+              <text wx:if="{{item.BACK_STATUS=='REJECTED'}}" catchtap="showErrMessage" data-item="{{item}}" data-index="{{index}}" class="warn-col-tag tag">审核不通过</text>
+              <text wx:if="{{item.BACK_STATUS=='APPROVED'}}" class="green-col-tag tag">审核通过</text>
+              <text wx:if="{{item.BACK_STATUS=='NEW' || item.BACK_STATUS=='CANCELED' ||!item.BACK_STATUS}}" class="grey-col-tag tag">待送签</text>
+              <text  class="{{item.riskDegree!='无风险' && item.riskDegree!='低风险' ?'warn-col-tag':'grey-col-tag'}} tag">{{item.riskDegree}}</text>
+        </view>
+        <view class="main">
+            <view wx:if="{{item.backList.length!=0}}">
+                  <view class="ep-backlist-detail"  data-index="{{0}}" bindtap="toBackDetail" data-item="{{item}}">
+                      <view class="main">
+                        <view class="apply-detail">
+                          <view class="left-bold">返顺：{{item.backList[0].BACK_DATE?filter.format(item.backList[0].BACK_DATE, 'YY-MM-DD'):'暂无'}}</view>
+                          <view class="right-bold">
+                              <view>{{item.D_PROVINCE}}</view>
+                              <view>{{item.D_CITY}}{{item.D_REGION}}</view>
+                          </view>
+                        </view>
+                        <view class="tag-list">
+                          <view wx:if="{{item.backList[0].NUCLEIC_ACID_TEST}}"  class="fill-tag {{item.backList[0].NUCLEIC_ACID_TEST=='阴性'?'green-bg':'warn-bg'}} ">{{item.backList[0].NUCLEIC_ACID_TEST}}</view>
+                          <view wx:if="{{item.backList[0].HEALTH_CODE}}"  class="fill-tag {{item.backList[0].HEALTH_CODE=='绿码'?'green-bg':item.backList[0].HEALTH_CODE=='黄码'?'yellow-bg':'warn-bg'}} ">{{item.backList[0].HEALTH_CODE}}</view>
+                      </view>
+                        
+                      </view>
+                  </view>
+              <!-- </block> -->
+            </view>
+            <view wx:else>
+              <button type="primary" class="new-back" catchtap="toBackDetail" data-item="{{item}}"><mp-icon icon="add" color="#fff" size="{{14}}"></mp-icon> 新增返顺申请</button>
+            </view>
+         
+        </view>
+        <view class="ft">
+          <view catchtap="showSignProgress"  data-item="{{item}}" data-index="{{index}}"><mp-icon icon="contacts" color="#fff" size="{{18}}"></mp-icon> 显示审批主管</view>
+          <view wx:if="{{item.BACK_STATUS=='WAITING' ||item.BACK_STATUS=='APPROVED'}}" catchtap="cancelSign" data-item="{{item}}" data-index="{{index}}"><mp-icon icon="delete-on" color="#717D9B" size="{{14}}"></mp-icon> 取消送签</view>
+          <view wx:else catchtap="toSign" data-item="{{item}}" data-index="{{index}}"><mp-icon icon="share" color="#717D9B" size="{{14}}" ></mp-icon> 送签</view>
+        </view>
+    </view>
+  
+</block>

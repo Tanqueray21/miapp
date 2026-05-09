@@ -1,0 +1,68 @@
+/* pages/epidemic/vaccination/vaccination.wxss */
+page{
+  /* background-color: #f9f9f9; */
+  padding-bottom: 10rpx;
+}
+.title{
+  font-weight: bold;
+  margin: 30rpx 75rpx;
+  font-size: 38rpx;
+}
+.item{
+  width: 640rpx;
+  margin: 30rpx 55rpx;
+  border: 1rpx solid #e1ecff;
+  background-color: #e1ecff;
+  border-radius: 24px;
+  font-size: 28rpx;
+  overflow: hidden;
+}
+.item .hd{
+  font-size: 26rpx;
+  line-height: 26rpx;
+  height: 26rpx;
+  margin: 30rpx 30rpx 0 30rpx;
+}
+.item .main{
+  padding: 0 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items:center;
+  height: 140rpx;
+}
+.item .main .bold{
+  /* color: #2B3C6A; */
+  font-size: 45rpx;
+  font-weight: bold;
+}
+.item .main .pic image{
+  width: 95rpx;
+  height: 70rpx;
+  width: 95rpx;
+  transform: rotate(-15deg);
+}
+.item .ft{
+  height: 70rpx;
+  padding: 20rpx 30rpx;
+  display: flex;
+  justify-content: space-between;
+  background-color: #fff;
+  box-sizing: border-box;
+}
+.item .ft view {
+  display: inline-block;
+  font-size: 22rpx;
+  color: #717D9B;
+  vertical-align: middle;
+}
+.add-item{
+  width: 640rpx;
+  height: 280rpx;
+  background-color: #fff;
+  margin: 30rpx 55rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid #dbdbdb;
+  border-radius: 24rpx;
+}

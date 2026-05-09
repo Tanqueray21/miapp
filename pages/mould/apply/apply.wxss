@@ -1,0 +1,23 @@
+.pic {
+  height: 240rpx;
+  width: 240rpx;
+}
+
+.text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  width: 300rpx;
+  margin-top: 10rpx;
+  font-size: 30rpx;
+  /* white-space: pre-wrap; */
+}
+
+.next {
+  margin-top: 30rpx;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow-y: hidden;
+  text-align: center;
+}

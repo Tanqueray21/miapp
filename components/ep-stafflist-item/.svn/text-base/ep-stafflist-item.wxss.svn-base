@@ -1,0 +1,227 @@
+.ep-stafflist-item{
+  width: 640rpx;
+  margin: 30rpx 55rpx 0 50rpx;
+  border: 1rpx solid #e1ecff;
+  background-color: #fff;
+  border-radius: 14px;
+  font-size: 28rpx;
+  overflow: hidden;
+}
+.ep-stafflist-item .hd{
+  font-size: 26rpx;
+  line-height: 26rpx;
+  height: 26rpx;
+  display: flex;
+  justify-content: space-between;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #e1ecff;
+}
+.ep-stafflist-item .hd-status{
+  height: 10rpx;
+  text-align: left;
+  padding: 30rpx;
+}
+.ep-stafflist-item .main{
+  padding:  30rpx;
+  text-align: left;
+  height: 80rpx;
+}
+.ep-stafflist-item .main .apply-detail{
+  display: flex;
+  justify-content: space-between;
+  align-items:center;
+  align-items:center;
+}
+.bold{
+  font-weight: bold;
+  font-size: 32rpx;
+}
+.ep-stafflist-item .main .left-bold{
+  flex:1;
+  color: #2B3C6A;
+  font-size: 32rpx;
+  font-weight: bold;
+  line-height: 1;
+  /* border: #2B3C6A 1rpx solid; */
+}
+.ep-stafflist-item .main .right-bold{
+  flex:1;
+  color: #717d9b;
+  font-size: 28rpx;
+  font-weight: bold;
+  line-height: 1;
+  text-align: right;
+  /* border: #2B3C6A 1rpx solid; */
+}
+.ep-stafflist-item .main .right-bold view{
+  overflow: hidden;
+  text-overflow:ellipsis;
+  white-space: nowrap;
+  width: 280rpx;
+  height: 50rpx;
+}
+.ep-stafflist-item .main .dotted-line{
+  display: inline-block;
+  margin: 0 10rpx;
+  font-size: 12rpx;
+  vertical-align: middle;
+}
+.warn-col{
+  color: #d43030 !important;
+}
+.grey-col{
+  color: #717d9b !important;
+}
+.green-col{
+  color:#07c160!important;
+}
+.default-col{
+  color: #409eff !important;
+}
+.yellow-col{
+  color: #e6a23c !important;
+}
+.tag{
+  border-radius: 8rpx;
+  padding: 10rpx;
+  font-size: 24rpx;
+  margin-right: 40rpx;
+  font-size: 28rpx;
+}
+.warn-col-tag{
+  color: #d43030 !important;
+  background-color:#fef0f0 ;
+  border: 1rpx solid #fde2e2;
+}
+.ongoing-col-tag{
+  color: #409eff !important;
+  background-color:#ecf5ff ;
+  border: 1rpx solid #d9ecff;
+}
+.green-col-tag{
+  color: #67c23a !important;
+  background-color:#f0f9eb ;
+  border: 1rpx solid #e1f3d8;
+ 
+}
+.yellow-col-tag{
+  color: #e6a23c !important;
+  background-color:#fdf6ec ;
+  border: 1rpx solid #faecd8;
+}
+.grey-col-tag{
+  color: #909399 !important;
+  background-color:#f4f4f5 ;
+  border: 1rpx solid #e9e9eb
+}
+.ep-stafflist-item .ft{
+  display: flex;
+  justify-content: space-around;
+  align-items:center;
+  height: 80rpx;
+  border-top: 1rpx solid #e1ecff;
+}
+.ep-stafflist-item .ft view{
+  flex:1;
+  height: 80rpx;
+  line-height: 80rpx;
+
+}
+.ep-stafflist-item .ft view:nth-of-type(1){
+  color: #fff;
+  background: cornflowerblue;
+}
+.ep-stafflist-item .ft view:nth-of-type(2){
+  background: #fff;
+}
+/* 收起 */
+.back-hide{
+ background-color: #e1ecff;
+ display: block;
+ width: 640rpx;
+ height: 50rpx;
+ margin: -30rpx 55rpx 0;
+ border-radius: 20px;
+}
+/* 展开 */
+.back-show{
+  background-color: #e1ecff;
+  padding: 20rpx;
+  width: 600rpx;
+  margin: 20rpx 55rpx 20rpx 55rpx;
+  border-radius: 24rpx;
+}
+/* 返顺单 */
+
+.ep-backlist-detail{
+  width: 600rpx;
+  margin: 30rpx 0;
+  border: 1rpx solid #e1ecff;
+  background-color: #fff;
+  border-radius: 14px;
+  font-size: 28rpx;
+  overflow: hidden;
+}
+.ep-backlist-detail .hd{
+  line-height: 26rpx;
+  height: 26rpx;
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #e1ecff;
+}
+.ep-backlist-detail .main{
+  padding:  20rpx 30rpx;
+  text-align: left;
+  height: 130rpx;
+}
+.ep-backlist-detail .main .plan-date{
+  color: #909399;
+  font-style:oblique;
+}
+.ep-backlist-detail .main .tag-list{
+ display: flex;
+ justify-content: space-between;
+ margin: 25rpx 0;
+}
+.ep-backlist-detail .main .tag-list .fill-tag{
+  padding: 10rpx 30rpx;
+  font-size: 28rpx;
+  margin: 0;
+  color: #fff;
+  border-radius: 10rpx;
+}
+.warn-bg{
+  background-color:  #f56c6c !important;
+}
+.grey-bg{
+  background-color:  #909399 !important;
+}
+.green-bg{
+  background-color: #67c23a !important;
+}
+.default-bg{
+  background-color:  #409eff !important;
+}
+.yellow-bg{
+  background-color: #e6a23c !important;
+}
+
+
+.ep-backlist-detail .ft{
+  background-color: #6495ed;
+  color: #fff;
+  height: 70rpx;
+  padding: 20rpx 30rpx;
+  display: flex;
+  justify-content: space-between;
+  background-color: #fff;
+  box-sizing: border-box;
+  border-top: 1rpx solid #e1ecff;
+}
+.ep-backlist-detail .ft view {
+  display: inline-block;
+  font-size: 22rpx;
+  color: #717D9B;
+  vertical-align: middle;
+}

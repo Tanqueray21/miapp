@@ -1,0 +1,21 @@
+<!--pages/epidemic/isolation/isolation.wxml-->
+<view class="page">
+<ep-stafflist-item  itemList="{{staffList}}" backType="BACK"  bindtoStaffDetail="toStaffDetail" bindcancelSign="cancelSign" bindtoSign="toSign" bindshowSignProgress="showSignProgress"  bindshowErrMessage="showErrMessage"></ep-stafflist-item>
+</view>
+<mp-dialog title="审批记录" show="{{showProcess}}" bindbuttontap="tapDialogButton" buttons="{{[ {text: '确认'}]}}">
+    <view wx:if="{{steps.length==0}}">暂无审批记录</view>
+    <block  wx:for="{{steps[0].INFO}}" wx:key="index"  wx:for-index="index" wx:for-item="step">
+    <view class="process">
+      <view class="process-approver">{{step.APPROVER}}</view>
+      <view class="process-status">
+        <text wx:if="{{step.STATUS=='Waiting'}}" class="tag ongoing-col-tag">审核中</text>
+        <text wx:if="{{step.STATUS=='Rejected'}}" class="tag warn-col-tag">审核不通过</text>
+        <text wx:if="{{step.STATUS=='Approved'}}" class="tag green-col-tag">审核通过</text>
+        <text wx:if="{{step.STATUS=='New' || step.STATUS=='Cancel' ||!step.STATUS}}" class="tag grey-col-tag">待送签</text>
+      </view>
+    </view>
+    <view wx:if="{{step.STATUS=='Rejected'}}" class="process-remark">备注：<text wx:if="{{step.STATUS=='Rejected'}}" >{{step.COMMENTS}}</text></view>
+    </block>
+</mp-dialog>
+
+

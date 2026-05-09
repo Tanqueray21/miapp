@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "疫苗接种",
+  "usingComponents": {
+    "mp-icon": "weui-miniprogram/icon/icon"
+  }
+}

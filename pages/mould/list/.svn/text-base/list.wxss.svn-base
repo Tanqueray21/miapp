@@ -1,0 +1,50 @@
+/* 單據狀態 */
+.md_status {
+  position: relative;
+  float: right;
+  top: -3px;
+  font-size: 30rpx;
+  margin-left: 12rpx;
+  color: #3963BC;
+}
+
+.order-content {
+  margin-top: 18rpx;
+  color: #333;
+  font-size: 28rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+.order-content>view {
+  margin-left: 50rpx;
+}
+
+.detail-btn {
+  margin-top: 10rpx;
+  margin-right: 10rpx;
+}
+
+l-button {
+  /* float: right; */
+  position: absolute;
+  top: 100rpx;
+  left: 480rpx;
+}
+
+.no-data {
+  margin-top: 30rpx;
+  color: #999;
+  font-size: 40rpx;
+  text-align: center;
+}
+
+.machine {
+  width: 400rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

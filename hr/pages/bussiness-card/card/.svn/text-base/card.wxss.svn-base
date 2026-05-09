@@ -1,0 +1,332 @@
+
+ .flex-col {
+  display: flex;
+  flex-direction: column;
+} 
+.page {
+  background-color: #ffffff;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 100%;
+}
+.self-stretch {
+  align-self: stretch;
+}
+.self-center {
+  align-self: center;
+}
+.justify-center {
+  justify-content: center;
+}
+
+.justify-start {
+  justify-content: flex-start;
+}
+.items-center {
+  align-items: center;
+}
+.relative {
+  position: relative;
+} 
+.content1{
+  height: 512rpx;
+}
+.image {
+  /* filter: blur(3.18rpx); */
+  height: 512rpx;
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+  /* z-index: -1; */
+}
+.image_2 {
+  position: absolute;
+  width: 230rpx;
+  height: 40rpx;
+  left: 380rpx;
+}
+.section {
+  padding: 29.24rpx 29.24rpx 48.31rpx 20.76rpx;
+  background-image: linear-gradient(220.9deg, #ffffffb0 8.9%, #ffffffe6 55.1%, #ffffff99 87.9%);
+  border-radius: 31.78rpx;
+}
+.pos {
+  position: absolute;
+  height: 300rpx;
+  left: 36.23rpx;
+  right: 29.87rpx;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+.group {
+  margin-right: 31.78rpx;
+}
+.group_2 {
+  padding: 5.08rpx 0 227.54rpx;
+}
+
+/**/
+.mt-4-5 {
+  margin-top: 5.72rpx;
+}
+.flex-1 {
+  flex: 1 1 0%;
+}
+.items-start {
+  align-items: flex-start;
+}
+.self-start {
+  align-self: flex-start;
+}
+.font {
+  font-size: 22.88rpx;
+  font-family: SourceHanSansCN;
+  line-height: 27.33rpx;
+  color: #434244;
+  font-weight: 400;
+  display: block;
+}
+.text_2 {
+  margin-left: 2.54rpx;
+  margin-top: 6.36rpx;
+  word-break: break-all;
+  width: 200rpx;
+}
+.text-wrapper_7 {
+  /* margin-left: 10rpx; */
+  margin-top: 10rpx;
+  padding: 7.63rpx 0 6.36rpx;
+  background-color: #0635ac80;
+  border-radius: 15.85rpx;
+  width: 110rpx;
+  height: 20.54rpx;
+  z-index: 10;
+}
+.font_3 {
+  font-size: 15.25rpx;
+  font-family: SourceHanSansCN;
+  line-height: 14.1rpx;
+  color: #ffffff;
+}
+.text_5 {
+  line-height: 14.03rpx;
+}
+.font_18{
+  padding-top:80rpx;
+  font-size: 18.25rpx;
+  font-family: SourceHanSansCN;
+  line-height: 20rpx;
+  color: #000000;
+}
+.font_19{
+  font-size: 15.25rpx;
+  font-family: SourceHanSansCN;
+  line-height: 30rpx;
+  color: #000000;
+}
+.pos_4 {
+  position: absolute;
+  left:220rpx;
+  /* top: 36rpx; */
+}
+.font_2 {
+  font-size: 22.88rpx;
+  font-family: SourceHanSansCN;
+  line-height: 27.33rpx;
+  font-weight: 700;
+  color: #434244;
+}
+.text-wrapper_6 {
+  margin-left: 10rpx;
+  padding: 7.63rpx 0 6.36rpx;
+  background-color: #0635ac80;
+  border-radius: 15.85rpx;
+  width: 85rpx;
+  height: 20rpx;
+}
+
+.line1 {
+  position: absolute;
+  width: 1px;
+}
+
+.line1::before {
+  content: "";
+  position: absolute;
+  top: 30rpx;
+  left: 210rpx;
+  height: 120rpx;
+  border-left: 1px solid black; /* 设置竖线的样式 */
+}
+
+.line2 {
+  position: absolute;
+  width: 1px;
+}
+
+.line2::before {
+  content: "";
+  position: absolute;
+  top: 186rpx;
+  left: 300rpx;
+  height: 105rpx;
+  border-left: 1px solid black; /* 设置竖线的样式 */
+}
+.group_4 {
+  line-height: 30rpx;
+  width: 350rpx;
+  z-index: 10;
+}
+.address_pos {
+  position: absolute;
+  left:310rpx;
+  top: 150rpx;
+}
+.font_16 {
+  font-size: 20.25rpx;
+  font-family: SourceHanSansCN;
+  line-height: 14.1rpx;
+  color: #000000;
+}
+.pos_9 {
+  position: absolute;
+  right: 3.14rpx;
+  bottom: 31.72rpx;
+}
+.section_4 {
+  /* height: 1590rpx; */
+  height: 650rpx;
+  background-size: 100% 993rpx;
+  background-repeat: repeat;
+}
+.section_5 {
+  position: relative;
+  /* height: 1590rpx; */
+  height: 650rpx;
+  padding: 33.05rpx 45rpx 24.79rpx 40rpx;
+  /* background-color: #014a9433; */
+  background-repeat: repeat;
+  mix-blend-mode: MULTIPLY;
+}
+.font_4 {
+  font-size: 30.51rpx;
+  font-family: 微软雅黑;
+  line-height: 29.56rpx;
+  font-weight: bold;
+  color: #014a94;
+}
+.text_9 {
+  line-height: 29.58rpx;
+}
+.font_5 {
+  font-size: 15.25rpx;
+  font-family: 微软雅黑;
+  line-height: 18.43rpx;
+  color: #000000;
+}
+.text_10 {
+  margin-top: 13.98rpx;
+  /* text-align: right; */
+  /* width: 119.49rpx; */
+}
+.font_6 {
+  font-size: 24rpx;
+  font-family: 微软雅黑;
+  line-height: 40rpx;
+  color: #5b5b5b;
+  
+}
+.text_11 {
+  margin-top: 21rpx;
+  text-align: justify;
+  text-indent: 2em;
+}
+.section_10 {
+  position: relative;
+  padding: 33.05rpx 45rpx 24.79rpx 40rpx;
+  background-color: #ffffff;
+}
+.group_13 {
+  width: 451.25rpx;
+}
+.text_29 {
+  line-height: 29.85rpx;
+}
+.text_30 {
+  margin-top: 13.98rpx;
+  text-align: center;
+  color:#014a94;
+  font-weight:bold;
+  padding-right:20rpx;
+  display: inline-block;
+}
+.group_14 {
+  margin-top:28rpx;
+  /* margin-top: 17.8rpx; */
+}
+.font_12 {
+  font-size: 22rpx;
+  font-family: 微软雅黑;
+  line-height: 40.76rpx;
+  color: #383838;
+  font-weight: 800;
+  /* text-indent:2em; */
+}
+.text_15 {
+  /* margin-top: 21rpx; */
+  text-indent: 2em;
+}
+.text {
+  color: #000000;
+  font-size: 25.42rpx;
+  font-family: SourceHanSansCN;
+  font-weight: 700;
+  line-height: 30.51rpx;
+  width: 350rpx;
+}
+.image_view{text-align: center;}
+.image_center{
+  margin: 20rpx  auto;
+  width: 600rpx;
+}
+.text-wrapper_3 {
+  margin-left: 10rpx;
+  padding: 7.63rpx 0 6.36rpx;
+  background-color: #0635ac80;
+  border-radius: 15.85rpx;
+  width: 52.75rpx;
+  height: 20.54rpx;
+}
+.backgroud1{
+  background-image: linear-gradient(220.9deg, #ffffffb0 8.9%, #ffffffe6 55.1%, #ffffff99 87.9%);
+    border-radius: 31.78rpx;
+    padding: 10.24rpx 10.24rpx 10.31rpx 10.76rpx;
+    margin-left:20rpx;
+    margin-right:20rpx;
+}
+.image_backgroud_2 {
+  /* filter: blur(3.18rpx); */
+  height: 512rpx;
+  position: absolute;
+  width: 100%;
+  left: 0;
+  /* z-index: -1; */
+}
+.right_icon{
+  height: 20rpx;
+  width:20rpx;
+  float: left;
+  margin-top: 10rpx;
+  margin-right: 4rpx;
+}
+.text_box{
+  margin-left: 25rpx;
+  display: block;
+}
+/**/

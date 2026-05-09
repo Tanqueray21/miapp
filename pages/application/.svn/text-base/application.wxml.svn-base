@@ -1,0 +1,56 @@
+<l-grid >
+  <l-grid-item id="9"  key="9" slot="9" wx:if="{{isAssetAuth}}" bind:tap="goToPage">
+        <image class="pic" src="/images/asset.png"></image>
+        <view class="text">资产管理</view>
+      </l-grid-item>  
+    <!-- <l-grid-item wx:if="{{isConfirmer}}"  class="hidden_view" id="1"  key="1" slot="1" bind:tap="goToPage">
+        <image class="pic" src="/images/car.png"></image>
+        <view class="text">出厂证</view>
+     </l-grid-item>
+     <l-grid-item id="2" class="hidden_view"  key="2" slot="2" bind:tap="goToPage">
+        <image class="pic" src="/images/repair.png"></image>
+        <view class="text">报修管理</view>
+     </l-grid-item>
+     <l-grid-item id="3" class="hidden_view" key="3" slot="3" bind:tap="goToPage">
+        <image class="pic" src="/images/score.png"></image>
+        <view class="text">服务评价</view>
+     </l-grid-item>
+     <l-grid-item id="6" class="hidden_view" key="6" slot="6" bind:tap="goToPage">
+        <image class="pic" src="/images/sushe.png"></image>
+        <view class="text">宿舍管理</view>
+     </l-grid-item>
+      <l-grid-item id="7" class="hidden_view" key="7" slot="7" bind:tap="goToPage">
+        <image class="pic" src="/images/zhiju2.png"></image>
+        <view class="text">治具下单</view>
+     </l-grid-item>
+     <l-grid-item id="8"  key="8" slot="8" class="hidden_view"  bind:tap="goToPage">
+        <image class="pic" src="/images/course.png"></image>
+        <view class="text">公共课程</view>
+      </l-grid-item>
+    
+      <l-grid-item id="10"  key="10" slot="10" class="hidden_view" bind:tap="goToPage">
+        <image class="pic" src="/images/material.png"></image>
+        <view class="text">坏料审核</view>
+      </l-grid-item>
+     <l-grid-item wx:if="{{safetyEvent}}" id="11"  key="11" slot="11" bind:tap="goToPage">
+        <image class="pic" src="/images/safety.png"></image>
+        <view class="text">工安工伤事件</view>
+      </l-grid-item>
+	  <l-grid-item id="12"  key="12" slot="12"  class="hidden_view" bind:tap="goToPage">
+        <image class="pic" src="/images/epidemic.png"></image>
+        <view class="text">防疫中心</view>
+      </l-grid-item> -->
+
+      <l-grid-item id="13"  key="13" slot="13" wx:if="{{isAuthEks}}" bind:tap="goToPage">
+        <image class="pic" src="/images/zhiju2.png"></image>
+        <view class="text">治具保養</view>
+     </l-grid-item>  
+     <l-grid-item id="14"  key="14" slot="14" wx:if="{{isAuthbussinessCard}}" bind:tap="goToPage">
+        <image class="pic" src="/images/bussiness-card.png"></image>
+        <view class="text">個人名片</view>
+     </l-grid-item>  
+     <l-grid-item id="15"  key="15" slot="15" wx:if="{{new_employee_auth}}" bind:tap="goToPage">
+        <image class="pic" src="/images/me.png"></image>
+        <view class="text">新人轉正</view>
+     </l-grid-item> 
+      </l-grid>

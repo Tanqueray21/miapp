@@ -1,0 +1,30 @@
+<!--pages/eks/fixture-operate-log/fixture-operate-log.wxml-->
+<view>
+  <view class="weui-search-bar">
+    <view class="barbox"> 
+        <icon class="search_in-box" type="search" size="25"></icon>
+      <input hide-label="true"  class="weui-search-bar__input" 
+      placeholder="请输入搜索内容" 
+      model:value="{{SERIAL_NUMBER}}" bindinput="change" />
+      
+        <image class="pic" src="/images/scan.png" bindtap='scanSerialNumber'  mode='widthFix'></image> 
+    </view> 
+</view>
+
+ <view   class="sub-table-box" wx:if="{{showList.length>0}}">
+  <view class="sub-table">
+      <view class="sub-tr">
+          <view class="sub-th" style='width:10%'>類別</view>
+          <view class="sub-th" style='width:20%'>時間</view>
+          <view class="sub-th" style='width:20%'>作業人員</view>
+          <view class="sub-th" style='width:40%'>作業描述</view>
+      </view>
+      <view class="sub-tr" wx:for="{{showList}}" wx:key="ID" data-item="{{item}}">
+        <view class="sub-td">{{item.TYPE}}</view>
+        <view class="sub-td">{{item.OPERATE_TIME}}</view>
+        <view class="sub-td">{{item.EMPNO}}</view>
+        <view class="sub-td" style='word-wrap : break-word '>{{item.DESCRIPTION}}</view>
+      </view>
+  </view>
+ </view>
+</view> 

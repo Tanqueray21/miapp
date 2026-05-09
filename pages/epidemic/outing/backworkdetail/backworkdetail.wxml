@@ -1,0 +1,81 @@
+<!--pages/epidemic/outing/backworkdetail/backworkdetail.wxml-->
+<page-meta page-style="overflow: {{visible ? 'hidden' : 'visible'}}" />
+<mp-toptips msg="{{error}}" type="error" show="{{error}}"></mp-toptips>
+<mp-form id="form" rules="{{rules}}" models="{{formData}}" >
+    <mp-cells title="" >
+        <mp-cell wx:if="{{type=='outing'}}" show-error prop="DOCNO" title="出行防疫单" ext-class="font-size28" >
+            <input  value="{{DOCNO}}" class="weui-input" disabled="{{true}}" />
+        </mp-cell>
+        
+        <mp-cell wx:if="{{type=='daily'}}" show-error prop="DOCNO" title="日常监测单" ext-class="font-size28" >
+            <input  value="{{formId}}" class="weui-input" disabled="{{true}}" />
+        </mp-cell>
+        <mp-cell wx:if="{{false}}"  prop="planOutTime" title="申请出差日期" ext-class="font-size28">
+            <picker data-field="planOutTime" mode="date" value="{{planOutTime}}" start="{{nowDate}}" end="2025-12-31" bindchange="bindDateChange">
+                <view class="weui-input">{{planOutTime}}</view>
+            </picker>
+        </mp-cell>
+        <mp-cell show-error prop="planBackWorkTime" title="申请返岗日期" ext-class="font-size28 star">
+            <picker data-field="planBackWorkTime" mode="date" value="{{planBackWorkTime}}" start="{{planOutTime}}" end="2025-12-31" bindchange="bindDateChange">
+                <view class="weui-input">{{planBackWorkTime}}</view>
+            </picker>
+        </mp-cell>
+        <view>
+          <view wx:if="{{backWorkTime>=1 || !!nucleicAcidTest}}">
+            <mp-cell show-error prop="nucleicAcidTest" title="核酸结果" ext-class="weui-cell_select weui-cell_select-after font-size28 star">
+                <picker bindchange="bindPickChange" data-field="nucleicAcidTest" data-arr='nucleicAcidTestArr' value="{{nucleicAcidTestIndex}}" range="{{nucleicAcidTestArr}}">
+                    <view class="weui-select">{{nucleicAcidTestArr[nucleicAcidTestIndex]}}</view>
+                </picker>
+            </mp-cell>
+            <mp-cell show-error prop="files3" ext-class="font-size28 star">
+                <mp-uploader upload="{{uplaodFile3}}"   files="{{files3}}"  max-count="1" data-index="3"  title="核酸检测" 
+                showDelete binddelete="delImg" bindfail="uploadError" bindsuccess="uploadSuccess" ></mp-uploader>
+            </mp-cell>
+          </view>
+          <mp-cell show-error prop="healthCode" title="粤康码" ext-class="weui-cell_select weui-cell_select-after font-size28 star">
+              <picker bindchange="bindPickChange" data-field="healthCode" data-arr='healthCodeArr' value="{{healthCodeIndex}}" range="{{healthCodeArr}}">
+                  <view class="weui-select">{{healthCodeArr[healthCodeIndex]}}</view>
+              </picker>
+          </mp-cell>
+          
+          <mp-cell show-error prop="files1" ext-class="font-size28 star">
+              <mp-uploader upload="{{uplaodFile1}}"   files="{{files1}}"  max-count="1" data-index="1" title="粤康码" 
+              showDelete binddelete="delImg" bindfail="uploadError" bindsuccess="uploadSuccess" ></mp-uploader>
+          </mp-cell>
+          <mp-cell show-error prop="files2" ext-class="font-size28 star">
+              <mp-uploader upload="{{uplaodFile2}}"   files="{{files2}}"  max-count="1" data-index="2"  title="行程码" 
+              showDelete binddelete="delImg" bindfail="uploadError" bindsuccess="uploadSuccess" ></mp-uploader>
+          </mp-cell>
+        </view>
+        <view wx:if="{{backWorkTime=='2' || !!nucleicAcidTest2}}">
+          <view class="cell-title-blue">第二次核酸检测</view>
+          <!-- <mp-cell show-error prop="healthCode2" title="粤康码" ext-class="weui-cell_select weui-cell_select-after font-size28 star">
+              <picker bindchange="bindPickChange" data-field="healthCode2" data-arr='healthCodeArr' value="{{healthCodeIndex2}}" range="{{healthCodeArr}}">
+                  <view class="weui-select">{{healthCodeArr[healthCode2Index]}}</view>
+              </picker>
+          </mp-cell> -->
+          <mp-cell show-error prop="nucleicAcidTest2" title="核酸结果" ext-class="weui-cell_select weui-cell_select-after font-size28 star">
+              <picker bindchange="bindPickChange" data-field="nucleicAcidTest2" data-arr='nucleicAcidTestArr' value="{{nucleicAcidTest2Index}}" range="{{nucleicAcidTestArr}}">
+                  <view class="weui-select">{{nucleicAcidTestArr[nucleicAcidTest2Index]}}</view>
+              </picker>
+          </mp-cell>
+          <!-- <mp-cell show-error prop="files4" ext-class="font-size28 star">
+              <mp-uploader upload="{{uplaodFile4}}"   files="{{files4}}"  max-count="1" data-index="4" title="粤康码" 
+              showDelete binddelete="delImg" bindfail="uploadError" bindsuccess="uploadSuccess" ></mp-uploader>
+          </mp-cell>
+          <mp-cell show-error prop="files5" ext-class="font-size28 star">
+              <mp-uploader upload="{{uplaodFile5}}"   files="{{files5}}"  max-count="1" data-index="5"  title="行程码" 
+              showDelete binddelete="delImg" bindfail="uploadError" bindsuccess="uploadSuccess" ></mp-uploader>
+          </mp-cell> -->
+          <mp-cell show-error prop="files4" ext-class="font-size28 star">
+              <mp-uploader upload="{{uplaodFile4}}"   files="{{files4}}"  max-count="1" data-index="4"  title="核酸检测" 
+              showDelete binddelete="delImg" bindfail="uploadError" bindsuccess="uploadSuccess" ></mp-uploader>
+          </mp-cell>
+        </view>
+    </mp-cells>
+    <view class="btns">
+        <button class="submit" type="primary" bindtap="submitForm">保存</button>
+        <button class="submit" type="primary" bindtap="toSign">送签</button>
+    </view>
+</mp-form> 
+

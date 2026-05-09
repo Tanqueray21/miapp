@@ -1,0 +1,22 @@
+<!--pages/badMaterial/list/list.wxml-->
+<!-- <text>pages/badMaterial/list/list.wxml</text> -->
+<block wx:for="{{showList}}" wx:key="index">
+  <view style="margin-top:10rpx">
+    <l-card type="primary" plaintext="{{true}}" title="单据编号 {{item.ID}}">
+      <view class="status-container">
+        <view class="md_status new">{{item.STATUS}}</view>
+      </view>
+      <view class="order-content">
+        <view class="info">料号: {{item.PART_NO}}</view>
+        <view class="info">机种: {{item.MODEL}}</view>
+        <view class="info">材料类别: {{item.MATERIAL_TYPE}}</view>
+        <view class="info">创建者: {{item.CREATE_BY}}</view>
+        <view class="info">创建时间: {{item.CREATE_TIME_S}}</view>
+      </view>
+      <view class="detail-btn">
+        <l-button size="mini" type="default" data-item="{{item.ID}}" bind:tap="goToDetail">{{buttonTitle}}</l-button>
+      </view>
+    </l-card>
+  </view>
+</block>
+<view wx:if="{{showList.length == 0}}" class="no-data">—— 没有相關数据 ——</view>

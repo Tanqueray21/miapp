@@ -1,0 +1,13 @@
+{
+  "navigationBarTitleText": "疫苗接种",
+  "usingComponents": {
+    "mp-form-page": "weui-miniprogram/form-page/form-page",
+    "mp-form": "weui-miniprogram/form/form",
+    "mp-cells": "weui-miniprogram/cells/cells",
+    "mp-cell": "weui-miniprogram/cell/cell",
+    "mp-checkbox-group": "weui-miniprogram/checkbox-group/checkbox-group",
+    "mp-checkbox": "weui-miniprogram/checkbox/checkbox",
+    "mp-uploader": "weui-miniprogram/uploader/uploader",
+    "mp-toptips":"weui-miniprogram/toptips/toptips"
+  }
+}

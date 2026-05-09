@@ -1,0 +1,49 @@
+<!--pages/badMaterial/search/search.wxml-->
+<!-- <text>pages/badMaterial/search/search.wxml</text> -->
+<l-form name="searchData" l-form-btn-class="l-form-btn-class">
+  <l-card type="primary" plaintext="{{true}}" title="{{title}}" l-class="l-class">
+    <view>
+      <view class="content">
+        <l-form-item l-form-label-class="l-form-label-class" label="料号" name="partNumber">
+          <l-input hide-label value="{{searchData.partNumber}}" id="partNumber" placeholder="请输入料号" />
+        </l-form-item>
+
+        <l-form-item l-form-label-class="l-form-label-class" label="状态" name="status">
+          <select wx:if="{{statusList.length > 0}}" id="select-status" options="{{statusList}}" key="STATUS" text="CN_STATUS" data-index="1" bind:change="selectStatus" >
+          </select>
+        </l-form-item>
+
+        <!-- 原生写法 -->
+        <!-- <l-form-item l-form-label-class="l-form-label-class" label="状态" name="status">
+          <picker mode="selector" range="{{statusList}}" value="{{index}}" bindchange="statusChange" range-key="{{'CNSTATUS'}}">
+            <view class="picker">
+              <text decode="{{true}}">&nbsp;{{statusList[index].CNSTATUS}}</text>
+            </view>
+          </picker>
+        </l-form-item> -->
+
+        <l-form-item l-form-label-class="l-form-label-class" label="開始日期" name="startDate">
+          <picker mode="date" id="startDate" value="{{searchData.startDate}}" bindchange="startTimeChange">
+            <view style="width:100%">
+              <text decode="{{true}}">&nbsp;{{searchData.startDate}}</text>
+            </view>
+          </picker>
+        </l-form-item>
+
+        <l-form-item l-form-label-class="l-form-label-class" label="结束日期" name="endDate">
+          <picker mode="date" id="endDate" value="{{searchData.endDate}}" bindchange="endTimeChange">
+            <view style="width:100%">
+              <text decode="{{true}}">&nbsp;{{searchData.endDate}}</text>
+            </view>
+          </picker>
+        </l-form-item>
+
+      </view>
+    </view>
+  </l-card>
+
+  <view slot="submit" class="form-btn-class">
+    <l-button bind:lintap="save" size="medium" bind:lintap="reset">重置</l-button>
+    <l-button bind:lintap="save" size="medium" bind:lintap="search">查询</l-button>
+  </view>
+</l-form>

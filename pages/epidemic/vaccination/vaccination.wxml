@@ -1,0 +1,23 @@
+<!--pages/epidemic/vaccination/vaccination.wxml-->
+<wxs src="../../../wxs/index.wxs" module="filter" />
+<block wx:for="{{itemList}}" wx:key="ID"  wx:for-index="index" wx:for-item="item">
+  <!-- <navigator url="{{item.ENABLED!='Y'?'/pages/epidemic/vaccination/vaccdetail/vaccdetail?item='+{{JSON.stringify(item)}}:''}}" hover-class="none"> -->
+    <view class="title">{{item.INJECTION_TIME_NUM}}</view>
+    <view class="item" capture-bind:tap="toDetail" data-item="{{item}}">
+        <view class="hd">
+          <text>接种时间：{{filter.format(item.INJECTION_DATE, 'YY-MM-DD')}}</text>
+        </view>
+        <view class="main">
+          <view class="bold">{{item.FACTORY_NAME}}</view>
+          <view class="pic"><image src="/images/vacc_pic.png"></image></view>
+        </view>
+        <view class="ft">
+        <view>下次接种：{{item.EXPIRING_DATE?filter.format(item.EXPIRING_DATE, 'YY-MM-DD'):'暂无'}}</view>
+        <view>{{item.STATUS=='APPROVED'?'已审核':'待审核'}} <mp-icon icon="arrow" color="#717D9B" size="{{10}}"></mp-icon></view>
+        </view>
+    </view>
+
+</block>
+<navigator url="/pages/epidemic/vaccination/vaccdetail/vaccdetail" class="add-item">
+       <mp-icon type="field" icon="add" color="black" size="{{45}}"></mp-icon>
+</navigator>

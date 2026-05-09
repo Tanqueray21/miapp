@@ -1,0 +1,67 @@
+<!--pages/safetyEvent/safetyEventEdit/safetyEventEdit.wxml-->
+<l-message />
+
+<l-dialog id="dialog" bind:linconfirm="delete"/>
+
+<l-arc-popup show="{{showDeptSelector}}" max-height="800" min-height="200">
+  <l-search-bar placeholder="搜索" value="{{searchWord}}" clear bind:linchange="onSearch" focus bind:lincancel="closeSearch" />
+  <scroll-view style="height: 650rpx;margin-top: 5px;" scroll-y="{{true}}">
+    <l-list wx:for="{{showDeptList}}" wx:key="DEPTNO" title="{{item.SHORT_NAME}}" bind:lintap="selectDept" data-dept="{{item}}">
+    </l-list>
+  </scroll-view>
+</l-arc-popup>
+
+<l-calendar show="{{showCalendar}}" default-date="{{maxDate}}" min-date="{{minDate}}" max-date="{{maxDate}}" bind:linconfirm="onChangeDate" />
+
+<l-form name="formData" l-form-btn-class="l-form-btn-class" bind:linsubmit="submit">
+  <l-form-item label="日期：" name="EHS_DATE" label-width="250rpx">
+    <l-input hide-label id="EHS_DATE" value="{{formData.EHS_DATE}}" disabled bindtap="showDatePicker">
+      <l-icon slot="right" name="more"></l-icon>
+    </l-input>
+  </l-form-item>
+  <l-form-item label="地点：" name="LOCATION" label-width="250rpx" rules="{{formDataRule.LOCATION}}">
+    <l-input hide-label id="LOCATION" value="{{formData.LOCATION}}" bind:lininput="bindInput"></l-input>
+  </l-form-item>
+  <l-form-item label="部门：" name="DEPT" label-width="250rpx" rules="{{formDataRule.STRING}}">
+    <l-input hide-label id="DEPT" value="{{formData.DEPT_NAME}}" disabled bindtap="showDeptSelector">
+      <l-icon slot="right" name="more"></l-icon>
+    </l-input>
+  </l-form-item>
+  <l-form-item label="类型：" name="TYPE" label-width="250rpx">
+    <l-radio-group id="TYPE" none-checked="{{false}}" current="{{formData.TYPE}}" placement="row" bind:linchange="bindInput">
+      <l-radio key="工安">工安</l-radio>
+      <l-radio key="工伤">工伤</l-radio>
+    </l-radio-group>
+  </l-form-item>
+  <l-form-item label="事件级别：" name="EHS_LEVEL" label-width="250rpx">
+    <l-radio-group id="EHS_LEVEL" none-checked="{{false}}" current="{{formData.EHS_LEVEL}}" bind:linchange="bindInput">
+      <l-radio wx:if="{{formData.TYPE==='工安'}}" key="虚惊事件">虚惊事件</l-radio>
+      <l-radio wx:if="{{formData.TYPE==='工安'}}" key="轻微事件">轻微事件</l-radio>
+      <l-radio wx:if="{{formData.TYPE==='工安'}}" key="一般事件">一般事件</l-radio>
+      <l-radio wx:if="{{formData.TYPE==='工安'}}" key="重大事件">重大事件</l-radio>
+      <l-radio wx:if="{{formData.TYPE==='工安'}}" key="特大事件">特大事件</l-radio>
+      <l-radio wx:if="{{formData.TYPE==='工伤'}}" key="轻微伤">轻微伤</l-radio>
+      <l-radio wx:if="{{formData.TYPE==='工伤'}}" key="轻伤">轻伤</l-radio>
+      <l-radio wx:if="{{formData.TYPE==='工伤'}}" key="重伤">重伤</l-radio>
+      <l-radio wx:if="{{formData.TYPE==='工伤'}}" key="特大工伤">特大工伤</l-radio>
+    </l-radio-group>
+  </l-form-item>
+  <l-form-item label="系数：" name="COEFFICIENT" label-width="250rpx" rules="{{formDataRule.NUMBER}}">
+    <l-input hide-label id="COEFFICIENT" value="{{formData.COEFFICIENT}}" type="digit" bind:lininput="bindInput"></l-input>
+  </l-form-item>
+  <l-form-item label="损失工作日：" name="LOST_WORKDAY" label-width="250rpx" rules="{{formDataRule.NUMBER}}">
+    <l-input hide-label id="LOST_WORKDAY" value="{{formData.LOST_WORKDAY}}" type="digit" bind:lininput="bindInput"></l-input>
+  </l-form-item>
+  <l-form-item label="损失金额：" name="LOST_MONEY" label-width="250rpx" rules="{{formDataRule.NUMBER}}">
+    <l-input hide-label id="LOST_MONEY" value="{{formData.LOST_MONEY}}" type="digit" bind:lininput="bindInput"></l-input>
+  </l-form-item>
+  <l-form-item label="详情：" name="DETAIL" label-width="250rpx" rules="{{formDataRule.STRING}}">
+    <l-textarea id="DETAIL" auto-height="{{true}}" value="{{formData.DETAIL}}" indicator="{{false}}" bind:lininput="bindInput" border="{{false}}" />
+  </l-form-item>
+</l-form>
+<view class="buttonView">
+  <l-button size="large" bind:lintap="submitForm" loading="{{loading}}" disabled="{{loading}}">{{formData.ID>0?'修改':'添加'}}</l-button>
+</view>
+<view class="buttonView">
+  <l-button size="large" type="error" wx:if="{{formData.ID>0}}" bind:lintap="showDeleteConfirm" loading="{{loading}}" disabled="{{loading}}" style="margin-top: 10px;">删除</l-button>
+</view>

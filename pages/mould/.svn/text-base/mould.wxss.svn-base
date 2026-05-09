@@ -1,0 +1,8 @@
+.pic{
+  height: 70rpx;
+  width:70rpx;
+}
+
+.text{
+  font-size: 30rpx;
+}

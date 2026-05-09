@@ -1,0 +1,39 @@
+<view>
+  <!-- <view class="weui-search-bar">
+            <view class="weui-search-bar__form">
+                <view class="weui-search-bar__box">
+                    <icon class="weui-icon-search_in-box" type="search" size="25"></icon>
+                    <input type="text" class="weui-search-bar__input" model:value="{{searchValue}}" bindinput="change" placeholder="请输入搜索内容"/>
+                </view>
+            </view>
+            <view class="weui-search-bar__cancel-btn" bindtap='search'>搜索</view>
+  </view> -->
+  <view class="weui-search-bar">
+    <view class="barbox"> 
+        <icon class="search_in-box" type="search" size="25"></icon>
+      <input hide-label="true"  class="weui-search-bar__input" 
+      placeholder="请输入搜索内容" 
+      model:value="{{searchValue}}" bindinput="search" />
+    </view> 
+</view>
+</view>
+<view>
+	<l-card l-class="lclass" wx:for="{{showList}}" wx:key="ID" type="primary" plaintext="{{true}}" data-item="{{item}}"
+		bindtap="getSelfDetail">
+		<view style="font-size:30rpx">
+      <view>保養類別:{{item.MAINTAIN_TYPE}}</view>
+      <view>保養名稱：{{item.MAINTAIN_NAME}}</view>
+      <view>設備編號：{{item.SERIAL_NUMBER}}</view>
+      <view>設備名稱：{{item.MACHINE_NAME}}</view>
+      <view>保 養 人：{{item.EMPNO}}</view>
+      <view wx:if="{{item.PLAN_NEXTMTN_DATE}}">計劃保養時間：{{item.PLAN_NEXTMTN_DATE}}
+      </view>
+      <view wx:if="{{item.MAINTAIN_BASE}}">
+        <view>保養基數：{{item.MAINTAIN_BASE}}</view>
+          <view>已使用數量：{{item.USE_TIMES}}  </view>
+      </view>
+      <view>区域: {{item.LOCATION}}</view>
+      <l-button bind:tap="go" style="margin-top:30rpx;float: right;" size="mini">去保養</l-button>
+		</view>
+	</l-card>
+</view>

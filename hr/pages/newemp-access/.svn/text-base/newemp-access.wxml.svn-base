@@ -1,0 +1,34 @@
+<view>
+ <view   class="sub-table-box" wx:if="{{itemList.length>0}}">
+  <font class="font-tilte">自評項目<text class="warning">(自我評分不得超出目標值)</text>:</font>
+    <view class="sub-table">
+      <view class="sub-tr">
+          <view class="sub-th" style='width:30%'>重點工作&專業技能</view>
+          <view class="sub-th" style='width:20%'>目標值(權重分)</view>
+          <view class="sub-th" style='width:20%'>自我評分</view>
+      </view>
+      <view class="sub-tr" wx:for="{{itemList}}" wx:key="ID" data-item="{{item}}">
+        <view class="sub-td">{{item.QUEST}}</view>
+        <view class="sub-td">{{item.PERCENTAGE}}</view>
+        <view class="sub-td">
+          <l-input id="{{item.SEQ}}" hide-label="true" style="width:60rpx" type="number" value="{{item.SELF_ASSESSMENT}}"  disabled="{{disable}}" bind:lininput="updateGrade" />
+        </view>
+      </view>
+      <view class="sub-tr">
+        <view class="sub-td" >小計得分(
+          <text decode='true'>&lt;</text>=70)</view>
+        <view class="sub-td">70</view>
+        <view class="sub-td">{{gradeCount}}</view>
+      </view>
+    </view>
+  </view>
+  <view class="">
+    <font class="font-tilte">新人工作心得 & 支援請求<text class="warning">(不小於50個字)</text>:</font>
+    <l-textarea l-class="textarea" indicator="{{false}}"  value="{{experience}}" bind:lininput="changeExperience" maxlength="-1"  disabled="{{disable}}"  placeholder="請轉正員工填寫該欄位!"  />
+  </view>
+
+  <view class="submit" >
+  <l-button  disabled="{{disable}}" l-class="left-button" bind:tap="submit" size="medium"  ><text decode='true'> 提&nbsp;&nbsp;&nbsp;交</text></l-button>
+  <l-button  disabled="{{disable}}" l-class=" right-button" bind:tap="approve" size="medium" ><text decode='true'>送&nbsp;&nbsp;&nbsp;簽</text></l-button>
+</view>
+</view> 

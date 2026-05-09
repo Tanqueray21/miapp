@@ -1,0 +1,170 @@
+/* pages/eks/fixture-repairScarp-list/fixture-repairScarp-list.wxss */
+.weui-search-bar {
+  position: relative;
+  padding: 8px 10px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  box-sizing: border-box;
+  background-color: #EFEFF4;
+  border-top: 1rpx solid #D7D6DC;
+  border-bottom: 1rpx solid #D7D6DC;
+}
+.weui-icon-search_in-box {
+  position: absolute;
+  left: 10px;
+  top: 7px;
+  background-color: #fff;
+}
+.weui-search-bar__form {
+  position: relative;
+  -webkit-box-flex: 1;
+  -webkit-flex: auto;
+          flex: auto;
+  border-radius: 5px;
+  background: #FFFFFF;
+  border: 1rpx solid #E6E6EA;
+}
+.weui-search-bar__box {
+  position: relative;
+  padding-left: 30px;
+  padding-right: 30px;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 1;
+}
+.weui-search-bar__input {
+  margin-left: 10rpx;
+  height: 28px;
+  line-height: 28px;
+  font-size: 14px;
+}
+.weui-search-bar__cancel-btn {
+  margin-left: 10px;
+  line-height: 28px;
+  color: #09BB07;
+  white-space: nowrap;
+}
+
+.lclass{
+  border-radius: 25rpx !important;
+  margin-top: 20rpx !important;
+  margin-bottom: 20rpx !important;
+}
+.l-active-class{
+/*background:#16deec;*/
+width: 4rpx;
+height: 4rpx;
+color: #008cff !important;
+
+}
+.l-line-class{
+  background:#008cff !important ;
+}
+
+
+/** table 佈局*/
+.sub-table-box {
+  height: 100%;
+  margin: 0rpx 30rpx;
+  overflow-x: auto;
+  padding-bottom: 40rpx;
+  font-size:12px
+}
+.sub-table{
+    margin-top: 50rpx;
+    display: table;
+    border-collapse: collapse; 
+    overflow-x:auto;
+    word-break: keep-all;
+    white-space: nowrap;
+    background-color: #FFFFFF;
+  }
+  .sub-tr {
+    display: table-row;
+  }
+  .sub-th {
+    display: table-cell; 
+    height: 60rpx;
+    line-height: 60rpx;
+    text-align: center;
+    border: 1rpx solid #DDDDDD;
+    /*border-right: none;*/
+    border-bottom: none;
+    background-color: #87CEFA;
+    color: #FFFFFF;
+    width:27%;
+  }
+  .sub-td {
+    padding: 0rpx 30rpx;
+    display: table-cell; 
+    height: 60rpx;
+    line-height: 60rpx;
+    text-align: center;
+    border: 1rpx solid #DDDDDD;
+          /*border-right: none;*/
+  }
+  .no-record-view{
+    color: gray;
+    font-size: 28rpx;
+    text-align: left;
+  }
+/* pages/eks/fixture-list.wxss */
+.weui-search-bar {
+  position: relative;
+  padding: 8px 10px;
+  height:43px;
+  box-sizing: border-box;
+  background-color: #EFEFF4;
+  border-top: 1rpx solid #D7D6DC;
+  border-bottom: 1rpx solid #D7D6DC;
+}  
+
+ .barbox {
+   position: absolute; 
+   bottom: 4px;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 5px;
+  background: #FFFFFF;
+  border: 1rpx solid #E6E6EA; 
+  left:5px;
+  right: 5px;
+} 
+.search_in-box {
+  background-color:black;
+  left: 10px;
+  top: 7px;
+  height: 25px;
+  float: left;
+  padding-top: 5px;
+}
+
+.weui-search-bar__input {
+  margin-left: 10rpx;
+  height: 28px;
+  line-height: 28px;
+  font-size: 14px;
+  float:left;
+  width: 78%;
+}
+.weui-search-bar__cancel-btn {
+  line-height: 28px;
+  color: #09BB07;
+  white-space: nowrap;
+}
+
+.lclass{
+  border-radius: 25rpx !important;
+  margin-top: 20rpx !important;
+  margin-bottom: 20rpx !important;
+}
+.pic{
+  height: 28px;
+  width:28px;
+  float: left;
+  margin-right:10rpx;
+} 
+.image{
+  margin-left: 25rpx;
+}

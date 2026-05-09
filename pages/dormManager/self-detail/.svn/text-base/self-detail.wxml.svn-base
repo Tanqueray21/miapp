@@ -1,0 +1,49 @@
+<l-loading id="linLoading" l-container-class="l-container" bg-color="#f3f3f3" z-index="776" opacity="1"
+	show="{{showLoading}}" full-screen="{{true}}" type="flip">
+</l-loading>
+<l-form name="content" is-submit-validate="{{isSubmitValidate}}" l-form-btn-class="l-form-btn-class"
+	bind:linsubmit="submit">
+	<l-form-item label="单据号" name="DOCNO" l-form-label-class="l-form-label-class">
+		<l-input id="DOCNO" value="{{formData.DOCNO}}" label-width="170" hide-label show-row="{{false}}" disabled="true"
+			l-input-class="l-input-class" />
+	</l-form-item>
+	<l-form-item label="需求人" name="userName" l-form-label-class="l-form-label-class">
+		<l-input id="userName" value="{{userName}}" label-width="170" hide-label show-row="{{false}}" disabled="true"
+			l-input-class="l-input-class" />
+	</l-form-item>
+	<l-form-item label="单据状态" name="status" l-form-label-class="l-form-label-class">
+		<l-input id="status" value="{{formData.STATUS_STR}}" label-width="170" hide-label show-row="{{false}}"
+			disabled="true" l-input-class="l-input-class" />
+	</l-form-item>
+	<l-form-item label="单据类型" name="type" l-form-label-class="l-form-label-class">
+		<l-input id="type" value="{{formData.TYPE_STR}}" label-width="170" hide-label show-row="{{false}}" disabled="true"
+			l-input-class="l-input-class" />
+	</l-form-item>
+	<l-form-item wx:if="{{formData.TYPE===1}}" label="床位" name="type" l-form-label-class="l-form-label-class">
+		<l-input id="type" label-width="170" hide-label show-row="{{false}}" disabled="true" l-input-class="l-input-class"
+			value="{{formData.TO_AREA_NAME+formData.TO_BUILD_NAME+formData.TO_ROOM_NAME+'室'+formData.TO_BED_NAME+'号床'}}" />
+	</l-form-item>
+	<l-form-item wx:if="{{formData.TYPE===2}}" label="原床位" name="type" l-form-label-class="l-form-label-class">
+		<l-input id="type" label-width="170" hide-label show-row="{{false}}" disabled="true" l-input-class="l-input-class"
+			value="{{formData.FROM_AREA_NAME+formData.FROM_BUILD_NAME+formData.FROM_ROOM_NAME+'室'+formData.FROM_BED_NAME+'号床'}}" />
+	</l-form-item>
+	<l-form-item wx:if="{{formData.TYPE===2}}" label="新床位" name="type" l-form-label-class="l-form-label-class">
+		<l-input id="type" label-width="170" hide-label show-row="{{false}}" disabled="true" l-input-class="l-input-class"
+			value="{{formData.TO_AREA_NAME+formData.TO_BUILD_NAME+formData.TO_ROOM_NAME+'室'+formData.TO_BED_NAME+'号床'}}" />
+	</l-form-item>
+	<l-form-item wx:if="{{formData.TYPE===3}}" label="床位" name="type" l-form-label-class="l-form-label-class">
+		<l-input id="type" label-width="170" hide-label show-row="{{false}}" disabled="true" l-input-class="l-input-class"
+			value="{{formData.FROM_AREA_NAME+formData.FROM_BUILD_NAME+formData.FROM_ROOM_NAME+'室'+formData.FROM_BED_NAME+'号床'}}" />
+	</l-form-item>
+</l-form>
+<view class="submit">
+	<l-button wx:if="{{formData.STATUS==='WAITING'||formData.STATUS==='PROCESSING'}}" bind:lintap="cancel" width="600"
+		style="margin-top:30rpx" size="large" disabled="{{formData.PROCESS_FLAG!=='0'}}" type="error">取消单据
+	</l-button>
+	<l-button wx:if="{{formData.STATUS==='NEW'&&formData.PROCESS_FLAG===null}}" bind:lintap="detele" width="600"
+		style="margin-top:30rpx" size="large">删除单据
+	</l-button>
+	<l-button wx:if="{{formData.STATUS==='PROCESSING'&&isAdmin}}" bind:lintap="finish" width="600"
+		style="margin-top:30rpx" size="large">完成
+	</l-button>
+</view>

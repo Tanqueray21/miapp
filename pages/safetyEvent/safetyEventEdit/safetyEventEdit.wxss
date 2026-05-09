@@ -1,0 +1,6 @@
+/* pages/safetyEvent/safetyEventEdit/safetyEventEdit.wxss */
+
+.buttonView {
+  text-align: center;
+  margin-top: 10px;
+}

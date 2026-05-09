@@ -1,0 +1,239 @@
+<l-form name="form" bind:linsubmit="submit" l-form-btn-class="l-form-btn-class">
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+     <l-form-item label="1.教材、教学辅助教具之准备情况" label-placement="column" l-form-item-class="l-from-item">
+    <l-radio-group bind:linchange="radioChange"  id="T1" placement="row">
+            <l-radio key="5">5分</l-radio>
+            <l-radio key="4" l-class="l-radio-class">4分</l-radio>
+            <l-radio key="3" l-class="l-radio-class">3分</l-radio>
+            <l-radio key="2" l-class="l-radio-class">2分</l-radio>
+            <l-radio key="1" l-class="l-radio-class">1分</l-radio>
+        </l-radio-group>
+    </l-form-item>
+  </l-card>
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+    <l-form-item label="2.课程内容与主题之一致性"  label-placement="column" l-form-item-class="l-from-item">
+    <l-radio-group bind:linchange="radioChange"   id="T2" placement="row">
+            <l-radio key="5">5分</l-radio>
+            <l-radio key="4" l-class="l-radio-class">4分</l-radio>
+            <l-radio key="3" l-class="l-radio-class">3分</l-radio>
+            <l-radio key="2" l-class="l-radio-class">2分</l-radio>
+            <l-radio key="1" l-class="l-radio-class">1分</l-radio>
+        </l-radio-group>
+    </l-form-item>
+  </l-card>
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+    <l-form-item label="3.课程内容、知识观念新旧程度"  label-placement="column" l-form-item-class="l-from-item">
+    <l-radio-group bind:linchange="radioChange"   id="T3" placement="row">
+            <l-radio key="5">5分</l-radio>
+            <l-radio key="4" l-class="l-radio-class">4分</l-radio>
+            <l-radio key="3" l-class="l-radio-class">3分</l-radio>
+            <l-radio key="2" l-class="l-radio-class">2分</l-radio>
+            <l-radio key="1" l-class="l-radio-class">1分</l-radio>
+        </l-radio-group>
+    </l-form-item>
+  </l-card>
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+    <l-form-item label="4.演示案例与主题的贴切程度"  label-placement="column" l-form-item-class="l-from-item">
+    <l-radio-group bind:linchange="radioChange"   id="T4" placement="row">
+            <l-radio key="5">5分</l-radio>
+            <l-radio key="4" l-class="l-radio-class">4分</l-radio>
+            <l-radio key="3" l-class="l-radio-class">3分</l-radio>
+            <l-radio key="2" l-class="l-radio-class">2分</l-radio>
+            <l-radio key="1" l-class="l-radio-class">1分</l-radio>
+        </l-radio-group>
+    </l-form-item>
+  </l-card>
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+    <l-form-item label="5.课程内容的理论与实际之联系程度"  label-placement="column" l-form-item-class="l-from-item">
+    <l-radio-group bind:linchange="radioChange"   id="T5" placement="row">
+            <l-radio key="5">5分</l-radio>
+            <l-radio key="4" l-class="l-radio-class">4分</l-radio>
+            <l-radio key="3" l-class="l-radio-class">3分</l-radio>
+            <l-radio key="2" l-class="l-radio-class">2分</l-radio>
+            <l-radio key="1" l-class="l-radio-class">1分</l-radio>
+        </l-radio-group>
+    </l-form-item>
+  </l-card>
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+     <l-form-item label="6.学习内容有益於您个人工作的需要程度" label-placement="column" l-form-item-class="l-from-item">
+    <l-radio-group bind:linchange="radioChange"  id="T6" placement="row">
+            <l-radio key="5">5分</l-radio>
+            <l-radio key="4" l-class="l-radio-class">4分</l-radio>
+            <l-radio key="3" l-class="l-radio-class">3分</l-radio>
+            <l-radio key="2" l-class="l-radio-class">2分</l-radio>
+            <l-radio key="1" l-class="l-radio-class">1分</l-radio>
+        </l-radio-group>
+    </l-form-item>
+  </l-card>
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+    <l-form-item label="7.讲师的教学态度（热忱、激发学习兴趣"  label-placement="column" l-form-item-class="l-from-item">
+    <l-radio-group bind:linchange="radioChange"   id="T7" placement="row">
+            <l-radio key="5">5分</l-radio>
+            <l-radio key="4" l-class="l-radio-class">4分</l-radio>
+            <l-radio key="3" l-class="l-radio-class">3分</l-radio>
+            <l-radio key="2" l-class="l-radio-class">2分</l-radio>
+            <l-radio key="1" l-class="l-radio-class">1分</l-radio>
+        </l-radio-group>
+    </l-form-item>
+  </l-card>
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+    <l-form-item label="8.讲师对学科知识掌握的熟练程度"  label-placement="column" l-form-item-class="l-from-item">
+    <l-radio-group bind:linchange="radioChange"   id="T8" placement="row">
+            <l-radio key="5">5分</l-radio>
+            <l-radio key="4" l-class="l-radio-class">4分</l-radio>
+            <l-radio key="3" l-class="l-radio-class">3分</l-radio>
+            <l-radio key="2" l-class="l-radio-class">2分</l-radio>
+            <l-radio key="1" l-class="l-radio-class">1分</l-radio>
+        </l-radio-group>
+    </l-form-item>
+  </l-card>
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+    <l-form-item label="9.语言表达是否清晰易懂"  label-placement="column" l-form-item-class="l-from-item">
+    <l-radio-group bind:linchange="radioChange"   id="T9" placement="row">
+            <l-radio key="5">5分</l-radio>
+            <l-radio key="4" l-class="l-radio-class">4分</l-radio>
+            <l-radio key="3" l-class="l-radio-class">3分</l-radio>
+            <l-radio key="2" l-class="l-radio-class">2分</l-radio>
+            <l-radio key="1" l-class="l-radio-class">1分</l-radio>
+        </l-radio-group>
+    </l-form-item>
+  </l-card>
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+    <l-form-item label="10.讲师仪态是否大方得体"  label-placement="column" l-form-item-class="l-from-item">
+    <l-radio-group bind:linchange="radioChange"   id="T10" placement="row">
+            <l-radio key="5">5分</l-radio>
+            <l-radio key="4" l-class="l-radio-class">4分</l-radio>
+            <l-radio key="3" l-class="l-radio-class">3分</l-radio>
+            <l-radio key="2" l-class="l-radio-class">2分</l-radio>
+            <l-radio key="1" l-class="l-radio-class">1分</l-radio>
+        </l-radio-group>
+    </l-form-item>
+  </l-card>
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+     <l-form-item label="11.对问题的处理、引导和归纳能力" label-placement="column" l-form-item-class="l-from-item">
+    <l-radio-group bind:linchange="radioChange"  id="T11" placement="row">
+            <l-radio key="5">5分</l-radio>
+            <l-radio key="4" l-class="l-radio-class">4分</l-radio>
+            <l-radio key="3" l-class="l-radio-class">3分</l-radio>
+            <l-radio key="2" l-class="l-radio-class">2分</l-radio>
+            <l-radio key="1" l-class="l-radio-class">1分</l-radio>
+        </l-radio-group>
+    </l-form-item>
+  </l-card>
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+    <l-form-item label="12.学员在课堂中的参与程度"  label-placement="column" l-form-item-class="l-from-item">
+    <l-radio-group bind:linchange="radioChange"   id="T12" placement="row">
+            <l-radio key="5">5分</l-radio>
+            <l-radio key="4" l-class="l-radio-class">4分</l-radio>
+            <l-radio key="3" l-class="l-radio-class">3分</l-radio>
+            <l-radio key="2" l-class="l-radio-class">2分</l-radio>
+            <l-radio key="1" l-class="l-radio-class">1分</l-radio>
+        </l-radio-group>
+    </l-form-item>
+  </l-card>
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+    <l-form-item label="13.讲师的时间掌控能力"  label-placement="column" l-form-item-class="l-from-item">
+    <l-radio-group bind:linchange="radioChange"   id="T13" placement="row">
+            <l-radio key="5">5分</l-radio>
+            <l-radio key="4" l-class="l-radio-class">4分</l-radio>
+            <l-radio key="3" l-class="l-radio-class">3分</l-radio>
+            <l-radio key="2" l-class="l-radio-class">2分</l-radio>
+            <l-radio key="1" l-class="l-radio-class">1分</l-radio>
+        </l-radio-group>
+    </l-form-item>
+  </l-card>
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+    <l-form-item label="14.教学气氛是否轻松和谐"  label-placement="column" l-form-item-class="l-from-item">
+    <l-radio-group bind:linchange="radioChange"   id="T14" placement="row">
+            <l-radio key="5">5分</l-radio>
+            <l-radio key="4" l-class="l-radio-class">4分</l-radio>
+            <l-radio key="3" l-class="l-radio-class">3分</l-radio>
+            <l-radio key="2" l-class="l-radio-class">2分</l-radio>
+            <l-radio key="1" l-class="l-radio-class">1分</l-radio>
+        </l-radio-group>
+    </l-form-item>
+  </l-card>
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+    <l-form-item label="15.讲师对课堂纪律维护情况"  label-placement="column" l-form-item-class="l-from-item">
+    <l-radio-group bind:linchange="radioChange"   id="T15" placement="row">
+            <l-radio key="5">5分</l-radio>
+            <l-radio key="4" l-class="l-radio-class">4分</l-radio>
+            <l-radio key="3" l-class="l-radio-class">3分</l-radio>
+            <l-radio key="2" l-class="l-radio-class">2分</l-radio>
+            <l-radio key="1" l-class="l-radio-class">1分</l-radio>
+        </l-radio-group>
+    </l-form-item>
+  </l-card>
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+     <l-form-item label="16.讲师所用教学方法能较好帮助您学习" label-placement="column" l-form-item-class="l-from-item">
+    <l-radio-group bind:linchange="radioChange"  id="T16" placement="row">
+            <l-radio key="5">5分</l-radio>
+            <l-radio key="4" l-class="l-radio-class">4分</l-radio>
+            <l-radio key="3" l-class="l-radio-class">3分</l-radio>
+            <l-radio key="2" l-class="l-radio-class">2分</l-radio>
+            <l-radio key="1" l-class="l-radio-class">1分</l-radio>
+        </l-radio-group>
+    </l-form-item>
+  </l-card>
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+    <l-form-item label="17.教学手段的运用情况"  label-placement="column" l-form-item-class="l-from-item">
+    <l-radio-group bind:linchange="radioChange"   id="T17" placement="row">
+            <l-radio key="5">5分</l-radio>
+            <l-radio key="4" l-class="l-radio-class">4分</l-radio>
+            <l-radio key="3" l-class="l-radio-class">3分</l-radio>
+            <l-radio key="2" l-class="l-radio-class">2分</l-radio>
+            <l-radio key="1" l-class="l-radio-class">1分</l-radio>
+        </l-radio-group>
+    </l-form-item>
+  </l-card>
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+    <l-form-item label="18.教学交流反馈情况"  label-placement="column" l-form-item-class="l-from-item">
+    <l-radio-group bind:linchange="radioChange"   id="T18" placement="row">
+            <l-radio key="5">5分</l-radio>
+            <l-radio key="4" l-class="l-radio-class">4分</l-radio>
+            <l-radio key="3" l-class="l-radio-class">3分</l-radio>
+            <l-radio key="2" l-class="l-radio-class">2分</l-radio>
+            <l-radio key="1" l-class="l-radio-class">1分</l-radio>
+        </l-radio-group>
+    </l-form-item>
+  </l-card>
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+    <l-form-item label="19.教学小结要点归纳情况"  label-placement="column" l-form-item-class="l-from-item">
+    <l-radio-group bind:linchange="radioChange"   id="T19" placement="row">
+            <l-radio key="5">5分</l-radio>
+            <l-radio key="4" l-class="l-radio-class">4分</l-radio>
+            <l-radio key="3" l-class="l-radio-class">3分</l-radio>
+            <l-radio key="2" l-class="l-radio-class">2分</l-radio>
+            <l-radio key="1" l-class="l-radio-class">1分</l-radio>
+        </l-radio-group>
+    </l-form-item>
+  </l-card>
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+    <l-form-item label="20.课程目标的实现程度"  label-placement="column" l-form-item-class="l-from-item">
+    <l-radio-group bind:linchange="radioChange"   id="T20" placement="row">
+            <l-radio key="5">5分</l-radio>
+            <l-radio key="4" l-class="l-radio-class">4分</l-radio>
+            <l-radio key="3" l-class="l-radio-class">3分</l-radio>
+            <l-radio key="2" l-class="l-radio-class">2分</l-radio>
+            <l-radio key="1" l-class="l-radio-class">1分</l-radio>
+        </l-radio-group>
+    </l-form-item>
+  </l-card>
+
+  <view class="questionTitle">你认为本次课程最大优点：</view> 
+   <l-textarea  l-class="l-textarea" id="QUESTION1" maxlength="200" model:value="{{QUESTION1}}"/>
+
+   <view class="questionTitle">你觉得本次课程要改进的地方:</view>
+   <l-textarea  l-class="l-textarea" id="QUESTION1" maxlength="200" model:value="{{QUESTION2}}"/>
+
+   <view class="questionTitle">你希望公司以后举办何种课程:</view>
+   <l-textarea  l-class="l-textarea" id="QUESTION1" maxlength="200" model:value="{{QUESTION3}}" />
+
+   <view class="questionTitle">时间是否适合?如不适合，你认为什么时间段比较好?</view>
+   <l-textarea  l-class="l-textarea" id="QUESTION1" maxlength="200" model:value="{{QUESTION4}}" />
+
+   <view class="btn">
+    <l-button bind:tap="submit"  size="mini" type="default">提交</l-button>
+  </view>
+
+</l-form>

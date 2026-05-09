@@ -1,0 +1,59 @@
+/* .l-form-label-class {
+  min-width: 220rpx !important;
+} */
+
+l-card {
+  margin: 10rpx;
+}
+
+.lists {
+  position: relative;
+  left: 150rpx;
+  width: 70%;
+  border: 1rpx solid #eee;
+  border-top: 0;
+  padding: 10rpx 0;
+  text-align: center;
+  color: rgb(80, 75, 70);
+}
+
+.time-picker {
+  padding-left: 26rpx;
+}
+
+.show-box {
+  height: 400rpx;
+  width: 600rpx;
+  background: #fff;
+  border-radius: 10rpx;
+}
+
+.process-box {
+  padding: 10rpx 0;
+  font-weight: bold;
+  border-bottom: 1px solid #eee;
+}
+
+.process-time {
+  float: right;
+  font-weight: normal;
+}
+
+.l-form-btn-class {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 10rpx;
+}
+
+.submit {
+  margin: 20rpx 0 50rpx;
+  padding: 0 10rpx;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow-y: hidden;
+  text-align: center;
+}

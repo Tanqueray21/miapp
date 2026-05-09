@@ -1,0 +1,44 @@
+.lclass {
+  border-radius: 25rpx !important;
+  margin-top: 20rpx !important;
+}
+
+.title {
+  font-size: 30rpx;
+  color: #7a7a7a;
+  padding-left: 16rpx;
+}
+
+.l-label-class {
+  color: #333 !important;
+}
+
+.l-input-class {
+  color: #333 !important;
+}
+
+.l-row-class {
+  height: 2rpx !important;
+  width: 100% !important;
+}
+
+.form-btn-class {
+  margin-top: 30rpx;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+}
+
+.content {
+  margin-top: 20rpx;
+}
+
+.assetNoContent {
+  display: flex;
+  align-items: center;
+}
+
+.pic {
+  height: 50rpx;
+  width: 50rpx;
+}

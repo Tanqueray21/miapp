@@ -1,0 +1,27 @@
+/* pages/eks/fixture-repair-scrap/fixture-repair-scrap.wxss *//* pages/eks/fixture-in-out/fixture-in-out.wxss */
+.pic{
+  height: 70rpx;
+  width:70rpx;
+  float: right;
+  margin-left: 40px;
+}
+
+.image{
+  margin-left: 25rpx;
+}
+.scanView{
+ display: flex;
+  align-items: center;
+}
+.submit{
+  margin-top: 20rpx;
+
+  text-align: center;
+}
+.out_btn{
+  margin-left: 200rpx;
+}
+
+.l-input-class{
+  width: 80%;
+ }

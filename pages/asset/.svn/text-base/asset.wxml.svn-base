@@ -1,0 +1,50 @@
+<l-loading id="linLoading" l-container-class="l-container" bg-color="#f3f3f3" z-index="776" opacity="1"
+  show="{{showLoading}}" full-screen="{{true}}" type="flip">
+</l-loading>
+<l-notice-bar 
+    show="{{true}}" 
+    type="still" 
+    front-icon-name="notification" 
+    end-icon-name="close" 
+    front-icon-size="20"
+    front-icon-color="#3683D6"
+    type="roll" 
+    speed="1000"
+    close="{{true}}"
+    id="my-notice-bar"> 
+ {{notic}}
+</l-notice-bar>
+<l-grid >
+   <l-grid-item id="1"  key="1" slot="1" bind:tap="goToPage">
+        <image class="pic" src="/images/apply.png"></image>
+        <view class="text">盘点</view>
+     </l-grid-item>
+     <l-grid-item id="3"  key="3" slot="3" bind:tap="goToPage">
+        <image class="pic" src="/images/apply.png"></image>
+        <view class="text">待盘资料</view>
+     </l-grid-item>
+    <l-grid-item id="4"  key="4" slot="4" bind:tap="goToPage">
+        <image class="pic" src="/images/score.png"></image>
+        <view class="text">资产查询</view>
+     </l-grid-item>
+     <l-grid-item wx:if="{{showSecondCheck}}" id="2"  key="2" slot="2" bind:tap="goToPage">
+        <image class="pic" src="/images/score.png"></image>
+        <view class="text">复盘</view>
+     </l-grid-item>
+   <l-grid-item wx:if="{{showSecondCheck}}" id="5"  key="5" slot="5" bind:tap="goToPage">
+        <image class="pic" src="/images/score.png"></image>
+        <view class="text">待復盤資料</view>
+     </l-grid-item>
+     <!-- <l-grid-item id="5"  key="5" slot="5" bind:tap="goToPage">
+        <image class="pic" src="/images/profits.png"></image>
+        <view class="text">盘盈</view>
+     </l-grid-item>
+     <l-grid-item wx:if="{{showSecondCheck2}}" id="6"  key="6" slot="6" bind:tap="goToPage">
+        <image class="pic" src="/images/list.png"></image>
+        <view class="text">盘盈清单</view>
+     </l-grid-item> -->
+     <!-- <l-grid-item id="3"  key="3" slot="3" bind:tap="goToPage">
+        <image class="pic" src="/images/score.png"></image>
+        <view class="text"></view>
+     </l-grid-item> -->
+</l-grid>

@@ -1,0 +1,66 @@
+/* pages/badMaterial/list/list.wxss */
+
+l-card {
+  margin-top: 10rpx !important;
+}
+
+.status-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  margin-right: 20rpx;
+  margin-top: -40rpx;
+}
+
+.md_status {
+  font-size: 30rpx;
+  margin-left: 12rpx;
+}
+
+.new {
+  color: #3963BC;
+}
+
+.order-content {
+  margin-top: 18rpx;
+  color: #333;
+  font-size: 28rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+.order-content>view {
+  margin-left: 50rpx;
+}
+
+.detail-btn {
+  margin-top: 10rpx;
+  margin-right: 10rpx;
+}
+
+l-button {
+  /* float: right; */
+  position: absolute;
+  top: 150rpx;
+  left: 480rpx;
+}
+
+.no-data {
+  margin-top: 30rpx;
+  color: #999;
+  font-size: 40rpx;
+  text-align: center;
+}
+
+.info {
+  width: 400rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+

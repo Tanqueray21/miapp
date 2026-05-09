@@ -1,0 +1,30 @@
+<l-card type="primary" plaintext="{{true}}" l-class="lclass" >
+  <view class="content">
+    <view style="width:100%;">
+      <view><text>课程名称:{{courseData.NAME}}</text></view>
+      <view><text>讲师:{{courseData.LECTURER}}</text></view>
+      <view><text>上课时间: {{courseData.IDATE}} {{courseData.TIME}}</text></view>
+      <view> <text>上课地点:{{courseData.LOCATION}}</text></view>
+      <view wx:if="{{displayType==='apply'}}">
+        <text>报名人数:{{courseData.LIMITED_NUMBER?courseData.LIMITED_NUMBER:'无限制'}}</text>
+        <text style="margin-left:40rpx">已报名人数：{{courseData.APPLYNUM}}</text>
+      </view>
+      <view class="desc" style="width:100%;">
+        <view style="width:30%;">简介：</view>
+        <view style="width:70%;"><text>{{courseData.INTRODUCTION}}</text></view>
+      </view>
+      <view class="btn" wx:if="{{displayType==='apply'}}">
+        <l-button wx:if="{{courseData.USER_STATUS ==='NO'  && !isOvertime }}" bind:tap="apply"
+          data-id='{{courseData.ID}}' data-type='1' size="mini" type="default">报名</l-button>
+        <l-button wx:if="{{courseData.USER_STATUS ==='CANCEL'  && !isOvertime}}" bind:tap="apply"
+          data-id='{{courseData.ID}}' data-type='2' size="mini" type="default">重新报名</l-button>
+        <l-button wx:if="{{courseData.USER_STATUS ==='OK'  && !isOvertime}}" bind:tap="cancelApply"
+          data-id='{{courseData.ID}}' size="mini" type="default">取消报名</l-button>
+        <l-button wx:if="{{courseData.USER_STATUS ==='ERROR'}}" size="mini" type="default">數據異常</l-button>
+      </view>
+      <view class="btn" wx:if="{{displayType==='comment' && isOvertime}}">
+        <l-button bind:tap="goToCommentPage" data-id='{{courseData.ID}}' size="mini" type="default">评价</l-button>
+      </view>
+    </view>
+  </view>
+</l-card>

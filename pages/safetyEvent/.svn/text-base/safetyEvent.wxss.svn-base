@@ -1,0 +1,15 @@
+/* pages/safetyEvent/safetyEvent.wxss */
+.addButton {
+  position: fixed;
+  bottom: 10%;
+  right: 5%;
+  width: 65px;
+  height: 65px;
+  /* border-radius: 50%;
+  background-color: rgb(57, 99, 198); */
+}
+
+.icon {
+  /* margin-top: 8px;
+  margin-left: 10px; */
+}

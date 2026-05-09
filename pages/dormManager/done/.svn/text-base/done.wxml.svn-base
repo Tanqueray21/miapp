@@ -1,0 +1,16 @@
+<l-loading id="linLoading" l-container-class="l-container" bg-color="#f3f3f3" z-index="776" opacity="1"
+	show="{{showLoading}}" full-screen="{{true}}" type="flip">
+</l-loading>
+<view>
+	<l-card wx:for="{{dataList}}" wx:key="ID" type="primary" plaintext="{{true}}" data-item="{{item}}"
+		bindtap="getSelfDetail">
+		<view style="white-space:pre-wrap">
+单据号：{{item.DOCNO}}
+单据类型：{{item.TYPE_STR}}
+异动明细：{{item.INFO}}
+单据状态：{{item.STATUS_STR}}
+创建日期: {{item.CREATION_DATE_STR}}
+申请人：{{item.EMP_NAME}}
+		</view>
+	</l-card>
+</view>

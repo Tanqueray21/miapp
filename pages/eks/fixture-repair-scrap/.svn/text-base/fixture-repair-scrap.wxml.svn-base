@@ -1,0 +1,46 @@
+<!--pages/eks/fixture-repair-scrap/fixture-repair-scrap.wxml-->
+<!--pages/eks/fixture-in-out/fixture-in-out.wxml-->
+<view >
+ <l-form> 
+  <l-form-item label="設備編號" name="serial_number" l-form-label-class="l-form-label-class" >
+    <view class="scanView">
+     <l-input id="dept" label-width="170" hide-label show-row="{{false}}" bind:lininput="serialNumberKeyIn" value="{{SERIAL_NUMBER}}" 
+    l-input-class="l-input-class"/> 
+      <image class="pic" src="/images/scan.png" bindtap='scanSerialNumber' mode='widthFix'></image>  
+    </view>
+  </l-form-item>
+<l-form-item label="維護類型" name="ASSET_STATUS" l-form-label-class="l-form-label-class" >
+   <view class="selectContent">
+   <select wx:if="{{typeList.length>0}}" class="select" id="select" data-index="1" options="{{typeList}}" key="CODE" text="CODE"
+          bind:change="typeChange"  defaultOption="{{ {id:selectedType,name:selectedType} }}"></select>
+    </view> 
+  </l-form-item>
+   <l-form-item label="維護描述" name="DESCRIPTION" l-form-label-class="l-form-label-class" >
+   <view >
+     <l-input  label-width="120" hide-label show-row="{{false}}" bind:lininput="changeDescription" value="{{DESCRIPTION}}" />  
+  </view>
+  </l-form-item>
+  <l-form-item  wx:if="{{isUploadImg}}" label="維護圖片"    name="pic" l-form-label-class="l-form-label-class" >
+  <l-image-picker size-type="compressed" source-type="camera" urls="{{imgUrls2}}" count="5"  l-class="image" 
+    data-type="side"  bind:linchange="addImage" bind:linremove="removeImage" />
+  </l-form-item>
+  </l-form> 
+  <view class="submit" style="margin-top:60rpx" >
+  <l-button bind:tap="submit"   size="large">
+    <text decode = "{{true}}">提 交</text></l-button>
+</view>
+
+
+<!--用于图片压缩的canvas画布，不在页面中展示，且id固定不可变-->
+<view class="canvas-view" >
+  <canvas 
+    style="width:{{compressImageSize.width}}px; height: {{compressImageSize.height}}px;position: absolute; z-index: -1; left: -10000rpx;; top: -10000rpx;"
+    canvas-id="zipCanvas0"
+  ></canvas>
+  <canvas 
+    style="width:{{compressImageSize.width}}px; height: {{compressImageSize.height}}px;position: absolute; z-index: -1; left: -10000rpx;; top: -10000rpx;"
+    canvas-id="zipCanvas1"
+  ></canvas>
+</view>
+</view>
+

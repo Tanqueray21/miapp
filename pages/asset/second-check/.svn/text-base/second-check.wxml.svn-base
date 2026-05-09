@@ -1,0 +1,62 @@
+<l-form name="content" is-submit-validate="{{isSubmitValidate}}" l-form-btn-class="l-form-btn-class"
+  bind:linsubmit="submit">
+  <l-form-item label="资产编号" name="ASSET_NUMBER" l-form-label-class="l-form-label-class" rules="{{requiredRules}}">
+    <view class="assetNoContent">
+     <l-input id="dept" value="{{formData.ASSET_NUMBER}}" label-width="170" hide-label show-row="{{false}}"
+       l-input-class="l-input-class" bind:lininput="assetNumberKeyIn" />
+     <image class="pic" src="/images/search.png" bindtap='search' mode='widthFix'></image>  
+      <image class="pic" src="/images/scan.png" bindtap='scanCode' mode='widthFix'></image>  
+    </view>
+  </l-form-item>
+  <view wx:if="{{formData.ADESCRIPTION}}">
+  <l-form-item label="设备名称" name="ADESCRIPTION" l-form-label-class="l-form-label-class">
+    <l-input id="AREA" value="{{formData.ADESCRIPTION}}" label-width="170" hide-label show-row="{{false}}" disabled="true" l-input-class="l-input-class"/>
+  </l-form-item>
+  <l-form-item label="序列号（S/N）" name="MAKER_SERIAL_NO" l-form-label-class="l-form-label-class" >
+    <l-input id="AREA" value="{{formData.MAKER_SERIAL_NO}}" label-width="170" hide-label show-row="{{false}}" disabled="true" l-input-class="l-input-class"/>
+  </l-form-item>
+  <l-form-item label="型號" name="MODEL_NUMBER" l-form-label-class="l-form-label-class" >
+    <l-input id="AREA" value="{{formData.MODEL_NUMBER}}" label-width="170" hide-label show-row="{{false}}" disabled="true" l-input-class="l-input-class"/>
+  </l-form-item>
+  <l-form-item label="保管人" name="NAME" l-form-label-class="l-form-label-class" >
+    <l-input id="AREA" value="{{formData.NAME}}" label-width="170" hide-label show-row="{{false}}" disabled="true" l-input-class="l-input-class"/>
+  </l-form-item>
+  <l-form-item label="区域" name="LOCATION" l-form-label-class="l-form-label-class" >
+    <l-input id="AREA" value="{{formData.LOCATION}}" label-width="170" hide-label show-row="{{false}}" disabled="true" l-input-class="l-input-class"/>
+  </l-form-item>
+
+  <l-form-item label="状态" name="SECOND_COUNT_STATUS" l-form-label-class="l-form-label-class" rules="{{requiredRules}}">
+   <view class="selectContent"><select wx:if="{{statusList.length>0}}" class="select" id="select" data-index="1" options="{{statusList}}" key="CODE" text="CODE"
+          bind:change="statusChange"  defaultOption="{{ {id:formData.SECOND_COUNT_STATUS,name:formData.SECOND_COUNT_STATUS} }}"></select></view> 
+  </l-form-item>
+  <l-form-item label="实际存放区域" name="ACTUAL_LOCATION" l-form-label-class="l-form-label-class" >
+    <l-input id="ACTUAL_LOCATION" value="{{formData.ACTUAL_LOCATION}}" label-width="170" hide-label show-row="{{false}}" disabled="true" l-input-class="l-input-class"/>
+  </l-form-item>
+  <l-form-item label="复盘存放区域" name="SECOND_LOCATION" l-form-label-class="l-form-label-class" bind:linvalidate="">
+    <picker style="padding-left:26rpx;"   value="{{formData.SECOND_LOCATION}}" bindchange="locationChange"
+      range="{{locationList}}">
+      <view class="tui-picker-detail">
+          {{formData.SECOND_LOCATION || ''}}
+      </view>
+    </picker>
+  </l-form-item>
+  <l-form-item  wx:if="{{formData.SECOND_PHOTO_YN==='Y'}}" label="实物照片(正面)" name="yuekang" l-form-label-class="l-form-label-class" rules="{{requiredRules}}">
+    <l-image-picker size-type="compressed" source-type="camera" urls="{{imgUrls}}" count="3" size="2" clear="{{ isClear }}" l-class="image" 
+    data-type="front"   bind:linchange="addImage" bind:linremove="removeImage" />
+  </l-form-item>
+  <l-form-item  wx:if="{{formData.SECOND_PHOTO_YN==='Y'}}" label="实物照片(侧面)" name="yuekang" l-form-label-class="l-form-label-class" rules="{{requiredRules}}">
+    <l-image-picker size-type="compressed" source-type="camera" urls="{{imgUrls2}}" count="3" size="2" clear="{{ isClear }}" l-class="image" 
+    data-type="side"  bind:linchange="addImage" bind:linremove="removeImage" />
+  </l-form-item>
+
+  <l-form-item label="備註" name="SECOND_COUNT_COMMENTS" l-form-label-class="l-form-label-class" >
+   <view class="selectContent">
+     <select-and-input wx:if="{{commmentList.length>0}}" class="select" id="SECOND_COUNT_COMMENTS" data-index="1" options="{{commmentList}}" key="CODE" text="CODE"  bind:change="changeComment" ></select-and-input>
+   </view> 
+  </l-form-item>
+</view>
+</l-form> 
+
+<view class="submit" wx:if="{{formData.ADESCRIPTION}}">
+  <l-button bind:tap="submit" width="600" style="margin-top:30rpx" size="large">提交</l-button>
+</view>

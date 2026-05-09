@@ -1,0 +1,47 @@
+<wxs src="../../wxs/index.wxs" module="filter" />
+<block wx:for="{{itemList}}" wx:key="ID"  wx:for-index="index" wx:for-item="item">
+  <view catchtap="todailyDetail" data-item="{{item}}" data-index="{{index}}">
+    <view class="title">{{item.INJECTION_TIME_NUM}}</view>
+    <view class="item" capture-bind:tap="toDetail" data-item="{{item}}">
+        <view class="hd">
+          <text class="hd-name">{{item.PREVENTION_NAME}}</text>
+          <view class="health-code {{item.HEALTH_CODE=='绿码'?'green-bg':item.HEALTH_CODE=='黄码'?'yellow-bg':'warn-bg'}}">{{item.HEALTH_CODE}}</view>
+        </view>
+        <!-- <view class="hd-status" wx:if="{{item.HEALTH_CODE!='绿码' || item.NUCLEIC_ACID_TEST!='阴性'}}">
+              <text wx:if="{{item.BACKWORK_STATUS=='WAITING'}}" class="ongoing-col-tag tag">返岗申请审核中</text>
+              <text wx:if="{{item.BACKWORK_STATUS=='REJECTED'}}" class="warn-col-tag tag">返岗申请不通过</text>
+              <text wx:if="{{item.BACKWORK_STATUS=='APPROVED'}}" class="green-col-tag tag">返岗申请审核通过</text>
+              <text wx:if="{{( item.BACKWORK_STATUS=='NEW' || item.BACKWORK_STATUS=='CANCELED' ||!item.BACKWORK_STATUS)}}" class="grey-col-tag tag">返岗申请待送签</text>
+
+              <text wx:if="{{item.STAFFAUDIT_STATUS=='WAITING'}}" class="ongoing-col-tag tag">防疫单审核中</text>
+              <text wx:if="{{item.STAFFAUDIT_STATUS=='REJECTED'}}" class="warn-col-tag tag">防疫单不通过</text>
+              <text wx:if="{{item.STAFFAUDIT_STATUS=='APPROVED'}}" class="green-col-tag tag">防疫单审核通过</text>
+              <text wx:if="{{item.STAFFAUDIT_STATUS=='NEW' || item.STAFFAUDIT_STATUS=='CANCELED' ||!item.STAFFAUDIT_STATUS}}" class="grey-col-tag tag">防疫单待送签</text>
+        </view> -->
+        <!-- <view class="steps" wx:if="{{item.HEALTH_CODE!='绿码' || item.NUCLEIC_ACID_TEST!='阴性'}}">
+        <block  wx:for="{{stepsList[item.stepType]}}" wx:key="i" wx:for-index="i" wx:for-item="step">
+          <view class="step">
+            <view class="dot {{item.step==i?'dot2':item.step>i?'dot1':''}}"><text class="dot-in">{{i+1}}</text></view>
+            <view class="title {{item.step>=i?'title-on':''}}">{{step}}</view>
+          </view>
+          <view wx:if="{{stepsList[item.stepType].length!=i+1}}" class="line {{item.step>i?'line-on':''}}"></view>
+        </block>
+        </view> -->
+        <!-- <view class="prevention-name"> {{item.PREVENTION_NAME}}</view> -->
+        <view class="main">
+          <view>
+              <text wx:if="{{item.STATUS=='REJECTED'}}" class="warn-col-tag tag">不通过</text>
+              <text wx:if="{{item.STATUS=='APPROVED'}}" class="green-col-tag tag">审核通过</text>
+              <text wx:if="{{item.STATUS=='NEW' || item.STATUS=='CANCELED' ||!item.STATUS}}" class="grey-col-tag tag">待审核</text>
+          </view>
+          <view class="bold {{item.NUCLEIC_ACID_TEST=='阳性'?'warn-col':'green-col'}}">核酸{{item.NUCLEIC_ACID_TEST}}</view>
+        </view>
+        <!-- <view class="ft"  wx:if="{{item.HEALTH_CODE!='绿码' || item.NUCLEIC_ACID_TEST!='阴性'}}">
+          <view wx:if="{{item.backWorkList && item.backWorkList.length > 0}}" catchtap="toBackWorkDetail" data-item="{{item}}" data-index="{{index}}" ><mp-icon icon="pencil" color="#FFF" size="{{14}}"></mp-icon> 返岗申请</view>
+          <view wx:else catchtap="toBackWorkDetail" data-item="{{item}}" data-index="{{index}}"><mp-icon icon="add" color="#FFF" size="{{14}}"></mp-icon> 返岗申请</view>
+          <view wx:if="{{item.BACKWORK_STATUS=='WAITING'}}" catchtap="cancelSign" data-item="{{item}}" data-index="{{index}}"><mp-icon icon="delete-on" color="#717D9B" size="{{14}}"></mp-icon> 取消送签</view>
+          <view wx:else catchtap="toSign" data-item="{{item}}" data-index="{{index}}"><mp-icon icon="share" color="#717D9B" size="{{14}}"></mp-icon> 送签</view>
+        </view> -->
+    </view>
+  </view>
+</block>

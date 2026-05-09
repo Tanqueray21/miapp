@@ -1,0 +1,69 @@
+/* pages/epidemic/home/home.wxss */
+.page{
+  position: relative;
+}
+.header{
+  position: relative;
+  height: 500rpx;
+  width: 100%;
+  background-color:#e1ecff;
+  border-top-left-radius: 250rpx;
+  border-bottom-right-radius: 200rpx;
+}
+.header .header-title{
+    color: #14348C;
+    font: 40rpx;
+    margin: 20rpx 0 0 36rpx;
+    text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.25);
+    font-weight: bold;
+}
+.c-logo{
+ width: 364rpx;
+ height: 110rpx;
+ margin: 126rpx 0 0 15rpx;
+}
+.e-header-bg{
+  position: absolute;
+  top: 64rpx;
+  left: 284rpx;
+  width: 430rpx;
+  height: 406rpx;
+}
+.main{
+  position: absolute;
+  left: 70rpx;
+  top: 450rpx;
+  width: 606rpx;
+  height: 386rpx;
+  background: rgba(255, 255, 255, 1);
+  border: 2rpx solid rgba(0, 0, 0, 0.13);
+  box-shadow: 4rpx 8rpx 22rpx rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 22rpx 0 ;
+  border-radius: 25rpx;
+  flex-wrap: wrap;
+}
+.item{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 24rpx;
+  color: #14348C;
+}
+.item image{
+  width:150rpx;
+  height: 113rpx;
+  margin:  16rpx;
+}
+.latest-new .latest-new-title{
+  font-size: 28rpx;
+  margin: 440rpx 0 0 72rpx;
+  font-weight: bold;
+}
+.latest-new image{
+  padding: 35rpx 75rpx;
+  width: 600rpx;
+}

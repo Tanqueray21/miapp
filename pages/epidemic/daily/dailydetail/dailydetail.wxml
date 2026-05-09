@@ -1,0 +1,74 @@
+<page-meta page-style="overflow: {{visible ? 'hidden' : 'visible'}}" />
+<mp-toptips msg="{{error}}" type="error" show="{{error}}"></mp-toptips>
+<mp-form id="form" rules="{{rules}}" models="{{formData}}" >
+    <mp-cells title="" >
+        <mp-cell show-error prop="batch" title="关联批次" ext-class="weui-cell_select weui-cell_select-after font-size28 star">
+            <picker bindchange="bindPickChange" data-field="batch" data-arr='batchArr' value="{{batchIndex}}" range="{{batchArr}}" range-key="value">
+                <view class="weui-select">{{batchArr[batchIndex].value}}</view>
+            </picker>
+        </mp-cell>
+        <view class="font-size28 cell-item cell-title">行程码地区（除佛山外）</view>
+        <view wx:for="{{WayToRegion}}" wx:key="index" wx:for-item="item" >
+          <mp-slideview show="{{false}}" buttons="{{slideButtons}}" bindbuttontap="slideButtonTap" data-index="{{index}}">
+            <mp-cell show-error  title="行程码省市区" ext-class="font-size28">
+                <picker data-field="WayToRegion" data-index="{{index}}" mode="region" value="{{item}}"  bindchange="bindRegionChange">
+                    <view class="weui-input">{{item}}</view>
+                </picker>
+                <view slot="footer"><mp-icon catchtap="slideButtonTap" data-index="{{index}}" type="field" icon="delete" color="#d43030" size="{{22}}"></mp-icon></view>
+            </mp-cell>
+          </mp-slideview>
+        </view>
+        <view class="cell-item"><mp-icon type="field" icon="add" color="black" size="{{22}}" bindtap="addRegion"></mp-icon></view>
+        <mp-cell show-error prop="testDate" title="核酸检测日期" ext-class="font-size28 star">
+            <picker data-field="testDate" mode="date" value="{{testDate}}" start="2020-01-01" end="2025-12-31" bindchange="bindDateChange">
+                <view class="weui-input">{{testDate}}</view>
+            </picker>
+        </mp-cell>
+        <!-- <mp-cell show-error prop="preventType" title="风险防范" ext-class="weui-cell_select weui-cell_select-after font-size28 star">
+            <picker bindchange="bindPickChange" data-field="preventType" data-arr='preventTypeArr' value="{{preventTypeIndex}}" range="{{preventTypeArr}}">
+                <view class="weui-select">{{preventTypeArr[preventTypeIndex]}}</view>
+            </picker>
+        </mp-cell>
+        <mp-cell show-error prop="nowAddress" title="目前居住地址" ext-class="font-size28 star" >
+            <input bindchange="formInputChange" data-field="nowAddress"  value="{{nowAddress}}" class="weui-input" />
+        </mp-cell>
+        <mp-cell show-error prop="building" title="工作楼栋" ext-class="weui-cell_select weui-cell_select-after font-size28 star">
+            <picker bindchange="bindPickChange" data-field="building" data-arr='buildingArr' value="{{buildingIndex}}" range="{{buildingArr}}">
+                <view class="weui-select">{{buildingArr[buildingIndex]}}</view>
+            </picker>
+        </mp-cell>
+        <mp-cell show-error prop="floor" title="工作楼层" ext-class="weui-cell_select weui-cell_select-after font-size28 star">
+            <picker bindchange="bindPickChange" data-field="floor" data-arr='floorArr' value="{{floorIndex}}" range="{{floorArr}}">
+                <view class="weui-select">{{floorArr[floorIndex]}}</view>
+            </picker>
+        </mp-cell> -->
+        <mp-cell show-error prop="nucleicAcidTest" title="核酸结果" ext-class="weui-cell_select weui-cell_select-after font-size28 star">
+            <picker bindchange="bindPickChange" data-field="nucleicAcidTest" data-arr='nucleicAcidTestArr' value="{{nucleicAcidTestIndex}}" range="{{nucleicAcidTestArr}}">
+                <view class="weui-select">{{nucleicAcidTestArr[nucleicAcidTestIndex]}}</view>
+            </picker>
+        </mp-cell>
+        <mp-cell show-error prop="files3" ext-class="font-size28 star">
+            <mp-uploader upload="{{uplaodFile3}}"   files="{{files3}}"  max-count="1" data-index="3"  title="核酸检测" 
+            showDelete binddelete="delImg" bindfail="uploadError" bindsuccess="uploadSuccess" ></mp-uploader>
+        </mp-cell>
+        <mp-cell show-error prop="healthCode" title="粤康码" ext-class="weui-cell_select weui-cell_select-after font-size28 star">
+            <picker bindchange="bindPickChange" data-field="healthCode" data-arr='healthCodeArr' value="{{healthCodeIndex}}" range="{{healthCodeArr}}">
+                <view class="weui-select">{{healthCodeArr[healthCodeIndex]}}</view>
+            </picker>
+        </mp-cell>
+        <mp-cell show-error prop="files1" ext-class="font-size28 star">
+            <mp-uploader upload="{{uplaodFile1}}"   files="{{files1}}"  max-count="1" data-index="1" title="粤康码" 
+            showDelete binddelete="delImg" bindfail="uploadError" bindsuccess="uploadSuccess" ></mp-uploader>
+        </mp-cell>
+        <mp-cell show-error prop="files2" ext-class="font-size28 star">
+            <mp-uploader upload="{{uplaodFile2}}"   files="{{files2}}"  max-count="1" data-index="2"  title="行程码" 
+            showDelete binddelete="delImg" bindfail="uploadError" bindsuccess="uploadSuccess" ></mp-uploader>
+        </mp-cell>
+        
+    </mp-cells>
+      <view class="btns">
+        <button class="submit" type="primary" bindtap="submitForm">提交</button>
+      </view>
+</mp-form> 
+
+

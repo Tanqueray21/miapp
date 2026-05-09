@@ -1,0 +1,10 @@
+<l-grid >
+  <l-grid-item  wx:if="{{cardMaintain}}"  id="2"  key="2" slot="2" bind:tap="goToPage">
+        <image class="pic" src="/images/bussiness_card_2.png"></image>
+        <view class="text">个人名片</view>
+     </l-grid-item>
+   <l-grid-item wx:if="{{hrMaintain}}" id="1"  key="1" slot="1" bind:tap="goToPage">
+        <image class="pic" src="/images/bussiness_card_1.png"></image>
+        <view class="text">信息维护</view>
+     </l-grid-item>
+</l-grid>

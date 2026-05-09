@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "复盘",
+  "navigationBarBackgroundColor": "#3963BC",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "select": "/components/select/select",
+    "select-and-input":"/components/select-and-input/select-and-input"
+  }
+}

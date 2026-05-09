@@ -1,0 +1,40 @@
+<view class="page" >
+    <view class="header">
+        <image class="c-logo" src="/images/logo.png" mode="aspectFit|aspectFill|widthFix" lazy-load="false" binderror="" bindload="">
+        </image>
+        <image class="e-header-bg" src="/images/Virus_Protection.png" mode="aspectFit|aspectFill|widthFix" lazy-load="false" binderror="" bindload="">
+        </image>
+        <view class="header-title" >顺达防疫平台</view>
+    </view>
+    <view class="main">
+      <!-- <navigator url="/pages/redirect/redirect?id=666">跳转到新页面</navigator> -->
+        <navigator url="/pages/epidemic/outing/outing?activeIndex=0" class="item" hover-class="none">
+            <image src="/images/outing.png"></image>
+            <text>出行申请</text>
+        </navigator>
+        <navigator url="/pages/epidemic/outing/outing?activeIndex=1" class="item" hover-class="none">
+            <image src="/images/back.png"></image>
+            <text>返顺申请</text>
+        </navigator>
+        <navigator url="/pages/epidemic/outing/outing?activeIndex=2" class="item" hover-class="none">
+            <image src="/images/backwork.png"></image>
+            <text>返岗申请</text>
+        </navigator>
+        <navigator url="/pages/epidemic/isolation/isolation" class="item" hover-class="none">
+            <image src="/images/isolation.png"></image>
+            <text>防疫审查</text>
+        </navigator>
+        <navigator url="/pages/epidemic/vaccination/vaccination" class="item" hover-class="none">
+            <image src="/images/vacc.png"></image>
+            <text>疫苗接种</text>
+        </navigator>
+        <navigator url="/pages/epidemic/daily/daily" class="item" hover-class="none">
+            <image src="/images/test.png"></image>
+            <text>综合防疫</text>
+        </navigator>
+    </view>
+    <view class="latest-new">
+      <view class="latest-new-title">最新公告</view>
+      <image src="https://webupload.mic.com.cn:8888/Files/SERVICE/202207/zLLMSWbaPnpb41cea3622771c240def4701846fb1c19-20220705115723707.png" mode="widthFix"></image>
+    </view>
+</view>

@@ -1,0 +1,113 @@
+<l-loading id="linLoading" l-container-class="l-container" bg-color="#f3f3f3" z-index="776" opacity="1"
+  show="{{showLoading}}" full-screen="{{true}}" type="flip">
+</l-loading>
+<view class="flex-col page">
+  <view class="flex-col self-stretch">
+    <view class="flex-col justify-start items-center relative content1">
+      <view> 
+       <image class="image" src="../../../../images/bg5.png" />
+      </view> 
+      <view class="flex-col section pos" >
+        <view class="flex-row justify-between group" >
+          <text class="text">{{userInfo.USER_NAME}} {{userInfo.NICK_NAME}}</text>
+          <image class="image_2" src="../../../../images/logo.png" />
+        </view>
+        <view class="flex-row mt-4-5">
+          <view class="flex-col justify-start flex-1 relative">
+            <view class="flex-col items-start relative group_2">
+              <view class="flex-col justify-start  self-start">
+                <view style="height: 120rpx;">
+                  <text class="font">{{userInfo.TITLE_NAME}}</text>
+                  <text class="font text_2">{{userInfo.DEPT_NAME}}</text>
+                  <view class="flex-col justify-start items-center self-start text-wrapper_7" bindtap="addPhoneContact">
+                    <text class="font_3 text_5">保存到通讯录</text>
+                  </view>
+                </view>
+                <view class="flex-col justify-start  self-start" >
+                  <view class="font_18">
+                    <view>昆达电脑科技（昆山）有限公司</view>
+                    <view class="font_19">  MiTAC Computer(KUNSHAN)Co.,Ltd.</view>
+                    <view>玺达信息科技（昆山）有限公司</view>
+                    <view class="font_19">MiTAC Informtion Systems(kunshan)Co.,Ltd</view>
+                  </view>
+                </view>
+              </view>
+            </view> 
+               <view class="group_4 pos_4" style="width:350px;padding-top: 10px;">
+                <view class="flex-row justify-start items-center self-start"><text class="font_2">Tel:</text><text class="font">86-0512-57367777</text>
+                  <view class="flex-col justify-start items-center self-start text-wrapper_6" bindtap="callPhone">
+                    <text class="font_3 text_5">拔打电话</text>
+                  </view>
+                </view>
+                <view class="flex-row justify-start items-center self-start"><text class="font_2">Ext:</text><text class="font">{{userInfo.TELEPHONE?userInfo.TELEPHONE:'86-0512-57367777'}}</text></view>
+                <view class="flex-row justify-start items-center self-start"><text class="font_2">Mobile:</text><text class="font">{{userInfo.MOBILE}}</text>
+                  <view class="flex-col justify-start items-center self-start text-wrapper_6" bindtap="callMobile">
+                    <text class="font_3 text_5">拔打电话</text>
+                  </view>
+                </view>
+                <view class="flex-row justify-start items-center self-start"><text class="font_2">Email:</text><text class="font">{{userInfo.EMAIL}}</text>
+                  <view class="flex-col justify-start items-center self-start text-wrapper_3" bindtap="copyEmail">
+                    <text class="font_3 text_5">复制</text>
+                  </view>
+                </view>
+              </view>
+              <view class="line1"></view>
+              <view class="line2"></view>
+             <view class="group_4 address_pos">
+                <view class="flex-row justify-start items-center self-start"><text class="font_2">Address:</text>
+                </view>
+                <view class="justify-start items-center self-start"><view class="font_16" style="line-height: 26rpx;">江苏省昆山市综合保税区A区第二大道269号</view> 
+                <view class="flex-col justify-start items-center self-start text-wrapper_6" style="float:right;margin-top: -26rpx;margin-right: 200rpx;"  id="goToFactory1" bindtap="goToFactory">
+                    <text class="font_3 text_5">一键导航</text>
+                  </view>
+                  </view>
+                <view  style="clear: both;"><view    class="font_16" style="line-height: 26rpx;">江苏省昆山经济技术开发区长江南路789号</view>
+                  <view   id="goToFactory2" class="flex-col justify-start items-center self-start text-wrapper_6" style="float:right;margin-top: -26rpx;margin-right: 200rpx;" bindtap="goToFactory">
+                    <text class="font_3 text_5">一键导航</text>
+                  </view>
+                  </view>
+              </view>
+            <text class="font_2 pos_9"></text>
+          </view>
+        </view> 
+      </view> 
+    </view>
+
+     <view style="width:100%"> 
+      <view> 
+       <image class="image_backgroud_2" src="../../../../images/bg4.png" />
+      </view>
+      <view class="flex-col self-stretch group_14 backgroud1"  style="position: absolute;">
+       <view  class="font_12">
+        <image class="right_icon"  src="../../../../images/right3.png"/>
+        <text class="text_box">神达集团(MiTAC)位于昆山的生产制造中心,成立于2000年</text>
+        </view>
+        <view class="font_12">
+        <image class="right_icon"  src="../../../../images/right3.png" />
+        <text class="text_box">在上海与昆山有搭配的集团研发中心</text></view>
+        <view class="font_12">
+        <image class="right_icon"  src="../../../../images/right3.png" />
+        <text class="text_box">AEO高级认证企业</text></view>
+        <view class="font_12">
+        <image class="right_icon"  src="../../../../images/right3.png" />
+        <text class="text_box">完善的品质体系:IATF16949/ISO9000/14001/45001/13485/\nESD20.20</text></view>
+        <view  class="font_12">
+        <image class="right_icon"  src="../../../../images/right3.png" />
+        <text class="text_box">垂直整合一站式制造服务:仓储-贴片-组装-模县开发-注塑成型-物流服务-售后
+        </text>
+        </view>
+        <view class="font_12">
+        <image class="right_icon"  src="../../../../images/right3.png" />
+        <text class="text_box">生产制造智能化，获得“江苏省示范智能车间”称号</text></view>
+        <view class="font_12">
+        <image class="right_icon"  src="../../../../images/right3.png" />
+        <text class="text_box">深耕PCBA 代工领域, 累积超15年的汽车电子PCBA制造经验</text></view>
+        <view class="font_12">
+        <image class="right_icon"  src="../../../../images/right3.png" />
+        <text class="text_box">主要产品:物联网行车记录仪(自研), 通讯模块(代工), 新能源车用域控制器/MCU/BMS/ADAS (代工) </text>
+            </view>
+        </view>
+      </view> 
+    <!-- </view>  -->
+  </view>
+</view>

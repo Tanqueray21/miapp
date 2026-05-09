@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "床位选择",
+  "navigationBarBackgroundColor": "#3963BC",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "l-loading": "/miniprogram_npm/lin-ui/loading/index"
+  }
+}

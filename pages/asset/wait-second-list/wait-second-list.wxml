@@ -1,0 +1,26 @@
+<!--pages/asset/wait-second-list/wait-second-list.wxml-->
+<l-loading id="linLoading" l-container-class="l-container" bg-color="#f3f3f3" z-index="776" opacity="1"
+  show="{{showLoading}}" full-screen="{{true}}" type="flip">
+</l-loading>
+<view>
+        <view class="weui-search-bar">
+          <view class="barbox">   
+              <icon class="search_in-box" type="search" size="25"></icon>
+            <input hide-label="true"  class="weui-search-bar__input" 
+            placeholder="请输入搜索内容" 
+            model:value="{{searchValue}}" bindinput="search" />
+          </view> 
+        </view>
+</view>
+<view>
+	<l-card l-class="lclass" wx:for="{{showList}}" wx:key="ID" type="primary" plaintext="{{true}}" data-item="{{item}}"
+		bindtap="getSelfDetail">
+		<view style="white-space:pre-wrap">
+      资产编码：{{item.ASSET_NUMBER}}
+      设备名称：{{item.ADESCRIPTION}}
+      保管人：{{item.NAME}}
+      型號：{{item.MODEL_NUMBER?item.MODEL_NUMBER:"" }}
+      区域: {{item.LOCATION}}
+		</view>
+	</l-card>
+</view>

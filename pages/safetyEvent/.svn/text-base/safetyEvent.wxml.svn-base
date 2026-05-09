@@ -1,0 +1,31 @@
+<!--pages/safetyEvent/safetyEvent.wxml-->
+<l-message />
+<l-loading id="linLoading" l-container-class="l-container" bg-color="#f3f3f3" z-index="776" opacity="1" show="{{showLoading}}" full-screen="{{true}}" type="flip">
+</l-loading>
+<view>
+  <l-card wx:for="{{safetyList}}" wx:key="ID" type="primary" plaintext="{{true}}" data-item="{{item}}" bindtap="getDetail">
+    <view>
+      <text>日期：{{item.EHS_DATE_STR}}\r\n</text>
+      <text>地点：{{item.LOCATION}}\r\n</text>
+      <text>部门：{{item.DEPT_NAME}}\r\n</text>
+      <text>类别：{{item.TYPE}}</text>
+      <text style="left: 50%;position: absolute;">事件级别：{{item.EHS_LEVEL}}</text>
+    </view>
+  </l-card>
+</view>
+<l-dialog show="{{showDialog}}" type="confirm" title="明细" bind:lintap="hideDetail" confirm-text="编辑" cancel-text="关闭" bind:linconfirm="edit">
+  <view>
+    <text>日期：{{currentItem.EHS_DATE_STR}}\r\n</text>
+    <text>地点：{{currentItem.LOCATION}}\r\n</text>
+    <text>部门：{{currentItem.DEPT_NAME}}\r\n</text>
+    <text>类别：{{currentItem.TYPE}}\r\n</text>
+    <text>事件级别：{{currentItem.EHS_LEVEL}}\r\n</text>
+    <text>系数：{{currentItem.COEFFICIENT}}\r\n</text>
+    <text>损失工作日：{{currentItem.LOST_WORKDAY}}\r\n</text>
+    <text>损失金额：{{currentItem.LOST_MONEY}}\r\n</text>
+    <text>详情：{{currentItem.DETAIL}}\r\n</text>
+  </view>
+</l-dialog>
+<l-button special="{{true}}" class="addButton" bind:lintap="add">
+  <l-icon name="add" size="80" class="icon" />
+</l-button>

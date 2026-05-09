@@ -1,0 +1,15 @@
+<l-loading id="linLoading" l-container-class="l-container" bg-color="#f3f3f3" z-index="776" opacity="1"
+  show="{{showLoading}}" full-screen="{{true}}" type="flip">
+</l-loading>
+<view>
+	<l-card l-class="lclass" wx:for="{{showList}}" wx:key="ID" type="primary" plaintext="{{true}}" data-item="{{item}}">
+		<view style="white-space:pre-wrap">
+      具体位置: {{item.LOCATION}}
+      实物照片： <l-image-picker size-type="compressed" urls="{{item.imgUrls}}" count="3" size="2" clear="{{ isClear }}" l-class="image" 
+      bind:linchange="addImage" bind:linremove="removeImage" />
+		</view>
+    <view style="margin-top:30rpx">
+      <l-button bind:tap="submit" width="600" data-item="{{item}}" size="large">确认</l-button>
+    </view>  
+	</l-card>
+</view>

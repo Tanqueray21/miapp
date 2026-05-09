@@ -1,0 +1,41 @@
+<l-loading id="linLoading" l-container-class="l-container" bg-color="#f3f3f3" z-index="776" opacity="1"
+  show="{{showLoading}}" full-screen="{{true}}" type="flip">
+</l-loading>
+<l-form name="search" l-form-btn-class="l-form-btn-class">
+  <l-form-item  class="search" label="工号或英文名" name="searchempno" l-form-label-class="l-form-label-class" >
+    <view class="searchEmpnoContent">
+     <l-input id="ASSET_NUMBER" value="{{searchEmpno}}" label-width="170" hide-label show-row="{{false}}"
+       l-input-class="l-input-class" bind:lininput="searchKeyIn" />
+      <image class="pic" src="/images/search.png" bindtap='searchEmp' mode='widthFix'></image>  
+    </view>
+  </l-form-item>
+</l-form>
+<l-form name="content" is-submit-validate="{{isSubmitValidate}}" 
+  bind:linsubmit="submit">
+  <l-form-item label="工号" name="empno" l-form-label-class="l-form-label-class" >
+    <l-input id="userName" value="{{formData.EMPNO}}" label-width="170" hide-label show-row="{{false}}" disabled="true"
+      l-input-class="l-input-class" />
+  </l-form-item>
+  <l-form-item label="姓名" name="sex" l-form-label-class="l-form-label-class" >
+    <l-input id="sex" value="{{formData.NICK_NAME}}" label-width="170" hide-label show-row="{{false}}" disabled="true"
+      l-input-class="l-input-class" />
+  </l-form-item>
+  <l-form-item label="邮箱" name="empType" l-form-label-class="l-form-label-class" >
+    <l-input id="empType" value="{{formData.EMAIL}}" label-width="170" hide-label show-row="{{false}}" disabled="true"
+      l-input-class="l-input-class" />
+  </l-form-item>
+  <l-form-item label="手机" name="grade" l-form-label-class="l-form-label-class">
+    <l-input id="grade" value="{{formData.MOBILE}}" label-width="170" hide-label show-row="{{false}}"
+      l-input-class="l-input-class" bind:lininput="mobileChange"/>
+  </l-form-item>
+  <l-form-item label="职称" name="edu" l-form-label-class="l-form-label-class" >
+    <l-input id="edu" value="{{formData.TITLE_NAME}}" label-width="170" hide-label show-row="{{false}}" 
+      l-input-class="l-input-class" bind:lininput="titleChange" />
+  </l-form-item>
+
+</l-form>
+<view class="submit" >
+  <l-button  bind:lintap="submit" width="600" style="margin-top:30rpx" size="large"
+    disabled="{{hasLiveIn}}">确认修改
+  </l-button>
+</view>

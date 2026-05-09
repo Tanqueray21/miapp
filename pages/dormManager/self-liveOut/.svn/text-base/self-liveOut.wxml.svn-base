@@ -1,0 +1,58 @@
+<l-popup show="{{showtreaty}}" locked="{{true}}" z-index="778">
+	<l-card type="primary" plaintext="{{true}}" class="popup-view" id="card">
+		<scroll-view scroll-y="true">
+			<view class="popup-title">退宿須知</view>
+			<view class="popup-content">
+	1. 退宿請及時將私人物品搬離出宿舍后，退交宿舍鑰匙給宿管員，未清理之物品視同無主物處理。
+	2. 申請退宿超過7天仍未辦理退交宿舍鑰匙手續的，系統將自動取消宿舍，未清理之物品視同無主物處理
+	3. 非住宿員工不可進入宿舍住宿、洗澡、存放物品等。
+			</view>
+			<view>
+				<l-button type="error" bind:lintap="reject">拒絕</l-button>
+				<l-button type="success" style="right:0px;position:absolute;" bind:lintap="agree">同意</l-button>
+			</view>
+		</scroll-view>
+	</l-card>
+</l-popup>
+<l-loading id="linLoading" l-container-class="l-container" bg-color="#f3f3f3" z-index="776" opacity="1"
+	show="{{showLoading}}" full-screen="{{true}}" type="flip">
+</l-loading>
+<l-form name="content" is-submit-validate="{{isSubmitValidate}}" l-form-btn-class="l-form-btn-class"
+	bind:linsubmit="submit">
+	<l-form-item label="需求人" name="userName" l-form-label-class="l-form-label-class" rules="{{requiredRules}}">
+		<l-input id="userName" value="{{userName}}" label-width="170" hide-label show-row="{{false}}" disabled="true"
+			l-input-class="l-input-class" />
+	</l-form-item>
+	<l-form-item label="性别" name="sex" l-form-label-class="l-form-label-class" rules="{{requiredRules}}">
+		<l-input id="sex" value="{{formData.SEX}}" label-width="170" hide-label show-row="{{false}}" disabled="true"
+			l-input-class="l-input-class" />
+	</l-form-item>
+	<l-form-item label="DL/IDL" name="empType" l-form-label-class="l-form-label-class" rules="{{requiredRules}}">
+		<l-input id="empType" value="{{formData.EMPTYPE}}" label-width="170" hide-label show-row="{{false}}" disabled="true"
+			l-input-class="l-input-class" />
+	</l-form-item>
+	<l-form-item label="职等" name="grade" l-form-label-class="l-form-label-class" rules="{{requiredRules}}">
+		<l-input id="grade" value="{{formData.GRADE}}" label-width="170" hide-label show-row="{{false}}" disabled="true"
+			l-input-class="l-input-class" />
+	</l-form-item>
+	<l-form-item label="学历" name="edu" l-form-label-class="l-form-label-class" rules="{{requiredRules}}">
+		<l-input id="edu" value="{{formData.EDU}}" label-width="170" hide-label show-row="{{false}}" disabled="true"
+			l-input-class="l-input-class" />
+	</l-form-item>
+	<l-form-item label="当前宿舍" name="bed" l-form-label-class="l-form-label-class" rules="{{requiredRules}}">
+		<l-input id="bed" label-width="170" hide-label show-row="{{false}}" disabled="true" l-input-class="l-input-class"
+			value="{{hasLiveIn?formData.ROOM.AREA_NAME+formData.ROOM.BUILD_NAME+formData.ROOM.ROOM_NAME+'室'+formData.BED_NAME+'号床':'未入住宿舍'}}" />
+	</l-form-item>
+	<l-form-item wx:if="{{hasLiveIn}}" label="截止日期" name="finishDate" l-form-label-class="l-form-label-class">
+    <l-input id="finishDate" value="{{finishDate}}" label-width="170" hide-label show-row="{{false}}" disabled="true"
+      l-input-class="l-input-class" />
+  </l-form-item>
+  <l-notice-bar wx:if="{{hasLiveIn}}" show="{{true}}" front-icon-name="warning">
+    请务必在截止日期前完成退宿，否则将会清理宿舍
+  </l-notice-bar>
+</l-form>
+<view class="submit">
+	<l-button bind:lintap="submit" width="600" style="margin-top:30rpx" size="large" disabled="{{!hasLiveIn}}">确认提交
+	</l-button>
+	<text wx:if="{{!hasLiveIn}}" style="color:red;">你未入住宿舍</text>
+</view>

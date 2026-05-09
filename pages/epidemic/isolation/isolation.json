@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "防疫审查",
+  "usingComponents": {
+    "mp-icon": "weui-miniprogram/icon/icon",
+    "ep-daily-item":"/components/ep-daily-item/ep-daily-item",
+    "ep-stafflist-item":"/components/ep-stafflist-item/ep-stafflist-item",
+    "mp-dialog": "weui-miniprogram/dialog/dialog"
+  }
+}

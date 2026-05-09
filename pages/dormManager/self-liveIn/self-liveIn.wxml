@@ -1,0 +1,90 @@
+<l-popup show="{{showtreaty}}" locked="{{true}}" z-index="778">
+  <l-card type="primary" plaintext="{{true}}" class="popup-view" id="card">
+    <scroll-view style="height:{{scrollHeight}}px;" scroll-y="true">
+      <view class="popup-title">住宿公約</view>
+      <view class="popup-content">
+        歡迎入住順達生活區。
+        為了保證和諧、舒適、安全的住宿環境，期望入住的同仁能和我們一起遵守本公約。
+        感謝您的合作！
+        1. 在不影响他人正常生活作息的前提下，尊重彼此的生活方式和习惯。
+        2. 杜绝在宿舍内进行聚会喧哗等活动，杜绝留宿外来人员。
+        3. 保持安靜：楼道、通道走动时保持安静；晚归、关门、宿舍内挪动桌椅、看视频、听歌等，尽量轻声，以不影响其他人的休息或工作为原则。
+        4. 節約能源：爱护宿舍内配套设施，节约用水用电，出门时随手关闭电灯、冷气等电源，杜绝浪费。
+        5. 安全用電：不在宿舍内使用高于1KW的電器設備、不私拉亂接電源、不串插排插、同一插座不接三個（含）以上電源插座或電器設備、不使用炊具（如电饭锅、电磁炉、电煲锅）。
+        6. 禁止飲酒：嚴禁在宿舍內喝酒、酗酒、酒后鬧事等。
+        7. 吸菸規定：吸菸需在規定的吸菸區，不在宿舍內吸菸。煙蒂必須完成熄滅后入煙灰缸，不隨地拋棄、嚴禁往窗外、陽臺外拋棄、嚴禁將未完全熄滅的菸頭拋棄在易燃物上。
+        8. 宿舍7S：注重自身修養與文明習慣，服從宿舍輪值安排，做好清潔值日工作。
+        9. 不實住人員取消宿舍規則：宿舍僅提供給確有需要的同仁，如連續一周不在宿舍內入住的（不含因公、請假），將取消宿舍。僅有午休需求的視為不實住。
+        10. 生活區內禁止養貓、狗等寵物。
+        11. 本公約未盡事宜，參照「生活區管理制度」。
+        祝您入住愉快！
+      </view>
+      <view>
+        <l-button type="error" bind:lintap="reject">拒絕</l-button>
+        <l-button type="success" style="right:0px;position:absolute;" bind:lintap="agree">同意</l-button>
+      </view>
+    </scroll-view>
+  </l-card>
+</l-popup>
+<l-loading id="linLoading" l-container-class="l-container" bg-color="#f3f3f3" z-index="776" opacity="1"
+  show="{{showLoading}}" full-screen="{{true}}" type="flip">
+</l-loading>
+<l-form name="content" is-submit-validate="{{isSubmitValidate}}" l-form-btn-class="l-form-btn-class"
+  bind:linsubmit="submit">
+  <l-form-item label="需求人" name="userName" l-form-label-class="l-form-label-class" rules="{{requiredRules}}">
+    <l-input id="userName" value="{{userName}}" label-width="170" hide-label show-row="{{false}}" disabled="true"
+      l-input-class="l-input-class" />
+  </l-form-item>
+  <l-form-item label="性别" name="sex" l-form-label-class="l-form-label-class" rules="{{requiredRules}}">
+    <l-input id="sex" value="{{formData.SEX}}" label-width="170" hide-label show-row="{{false}}" disabled="true"
+      l-input-class="l-input-class" />
+  </l-form-item>
+  <l-form-item label="DL/IDL" name="empType" l-form-label-class="l-form-label-class" rules="{{requiredRules}}">
+    <l-input id="empType" value="{{formData.EMPTYPE}}" label-width="170" hide-label show-row="{{false}}" disabled="true"
+      l-input-class="l-input-class" />
+  </l-form-item>
+  <l-form-item label="职等" name="grade" l-form-label-class="l-form-label-class" rules="{{requiredRules}}">
+    <l-input id="grade" value="{{formData.GRADE}}" label-width="170" hide-label show-row="{{false}}" disabled="true"
+      l-input-class="l-input-class" />
+  </l-form-item>
+  <l-form-item label="学历" name="edu" l-form-label-class="l-form-label-class" rules="{{requiredRules}}">
+    <l-input id="edu" value="{{formData.EDU}}" label-width="170" hide-label show-row="{{false}}" disabled="true"
+      l-input-class="l-input-class" />
+  </l-form-item>
+  <l-form-item wx:if="{{!selectBedFlag}}" label="楼栋" name="build" l-form-label-class="l-form-label-class"
+    rules="{{requiredRules}}">
+    <view class="selectContent">
+      <select wx:if="{{buildList.length>0}}" class="select" id="select" data-index="1" options="{{buildList}}"
+        key="BUILD_ID" text="BUILD_NAME" bind:change="buildChange"></select>
+    </view>
+  </l-form-item>
+  <l-form-item wx:if="{{!selectBedFlag}}" label="宿舍属性" name="propertyList" l-form-label-class="l-form-label-class">
+    <l-checkbox-group bind:linchange="onPropertyChange" id="propertyList" placement="row" l-class="l-checkbox-color">
+      <l-checkbox wx:for="{{propertyList}}" wx:key="ID" value="{{item.PROPERTY}}" key="{{item.ID}}"
+        checked="{{item.checked}}">{{item.PROPERTY}}
+      </l-checkbox>
+    </l-checkbox-group>
+  </l-form-item>
+  <l-form-item wx:if="{{selectBedFlag}}" label="选择宿舍" name="selectBed" l-form-label-class="l-form-label-class"
+    rules="{{requiredRules}}">
+    <l-input id="selectBed"
+      value="{{selectBedData.area_name+selectBedData.build_name+selectBedData.room_name+'室'+selectBedData.bed_name+'号床'}}"
+      label-width="170" hide-label show-row="{{false}}" disabled="true" l-input-class="l-input-class" />
+  </l-form-item>
+  <l-form-item wx:if="{{selectBedFlag}}" label="截止日期" name="finishDate" l-form-label-class="l-form-label-class">
+    <l-input id="finishDate" value="{{finishDate}}" label-width="170" hide-label show-row="{{false}}" disabled="true"
+      l-input-class="l-input-class" />
+  </l-form-item>
+  <l-notice-bar wx:if="{{selectBedFlag}}" show="{{true}}" front-icon-name="warning">
+    请务必在截止日期前完成入住，否则将会取消预定的宿舍
+  </l-notice-bar>
+</l-form>
+<view class="submit">
+  <l-button wx:if="{{!selectBedFlag}}" bind:lintap="search" width="600" style="margin-top:30rpx" size="large"
+    disabled="{{hasLiveIn}}">查找宿舍
+  </l-button>
+  <l-button wx:if="{{selectBedFlag}}" bind:lintap="submit" width="600" style="margin-top:30rpx" size="large"
+    disabled="{{hasLiveIn}}">确认申请
+  </l-button>
+  <text wx:if="{{hasLiveIn}}" style="color:red;">你已入住宿舍</text>
+</view>

@@ -1,0 +1,48 @@
+<wxs src="../../wxs/index.wxs" module="filter" />
+<!-- wx:if="{{item.STATUS=='APPROVED' && item.BACK_STATUS=='APPROVED'}}" -->
+<block wx:for="{{itemList}}" wx:key="ID"  wx:for-index="index" wx:for-item="item"  >
+    <view class="ep-backworklist-item"  data-index="{{index}}">
+        <view class="hd">
+          <view class="font-size24">出行单 {{item.DOCNO}}</view>
+          <!-- <view class="font-size24" bindtap="expandBack" data-index="{{index}}">
+            返岗申请列表  <mp-icon icon="photo-wall" color="#717D9B" size="{{backShow?18:14}}"></mp-icon>
+          </view> -->
+        </view>
+        <view class="hd-status">
+                <text wx:if="{{item.BACKWORK_STATUS=='WAITING'}}" class="tag ongoing-col-tag">返岗申请审核中</text>
+                <mp-icon wx:if="{{item.BACKWORK_STATUS=='REJECTED'}}" catchtap="showErrMessage" type="field" icon="info" color="#de5c5c" size="{{24}}" class="icon" data-item="{{item}}" data-index="{{index}}"></mp-icon>
+                <text wx:if="{{item.BACKWORK_STATUS=='REJECTED'}}" catchtap="showErrMessage"  data-item="{{item}}" data-index="{{index}}" class="tag warn-col-tag">审核不通过</text>
+                <text wx:if="{{item.BACKWORK_STATUS=='APPROVED'}}" class="tag green-col-tag">审核通过</text>
+                <text wx:if="{{item.BACKWORK_STATUS=='NEW' || item.BACKWORK_STATUS=='CANCELED' ||!item.BACKWORK_STATUS}}" class="tag grey-col-tag">待送签</text>
+                <text  class="{{item.riskDegree!='无风险' && item.riskDegree!='低风险'?'warn-col-tag':'grey-col-tag'}} tag">{{item.riskDegree}}</text>
+        </view>
+        <view wx:if="{{item.backWorkList.length!=0}}">
+        <view class="ep-backworklist-detail" data-index="{{0}}" bindtap="toBackWorkDetail" data-item="{{item}}">
+        <view class="main">
+            <view class="apply-detail">
+                <view class="left-bold">返岗：{{filter.format(item.backWorkList[0].WORKBACK_DATE, 'YY-MM-DD')}} </view>
+                <view class="right-bold">
+                    <view>{{item.D_PROVINCE}}</view>
+                    <view>{{item.D_CITY}}{{item.D_REGION}}</view>
+                </view>
+            </view>
+            <view class="tag-list">
+                        <view wx:if="{{item.backWorkList[0].HEALTH_CODE}}" class="fill-tag {{item.backWorkList[0].HEALTH_CODE=='绿码'?'green-bg':item.backWorkList[0].HEALTH_CODE=='黄码'?'yellow-bg':'warn-bg'}} ">{{item.backWorkList[0].HEALTH_CODE}}</view>
+                        <view wx:if="{{item.backWorkList[0].NUCLEIC_ACID_TEST}}"  class="fill-tag {{item.backWorkList[0].NUCLEIC_ACID_TEST=='阴性'?'green-bg':'warn-bg'}} ">{{item.backWorkList[0].NUCLEIC_ACID_TEST}}</view>
+
+                        <view wx:if="{{item.backWorkList[0].NUCLEIC_ACID_TEST2}}" class="fill-tag {{item.backWorkList[0].NUCLEIC_ACID_TEST2=='阴性'?'green-bg':'warn-bg'}} ">{{item.backWorkList[0].NUCLEIC_ACID_TEST2}}</view>
+                
+            </view>
+          </view>
+        </view>
+        </view>
+        <view wx:else>
+              <button type="primary" class="new-backwork" catchtap="toBackWorkDetail" data-item="{{item}}"><mp-icon icon="add" color="#fff" size="{{14}}"></mp-icon> 新增返岗申请</button>
+        </view>
+        <view class="ft">
+          <view catchtap="showSignProgress"  data-item="{{item}}" data-index="{{index}}"><mp-icon icon="contacts" color="#fff" size="{{18}}"></mp-icon> 显示审批主管</view>
+          <view wx:if="{{item.BACKWORK_STATUS=='WAITING' ||item.BACKWORK_STATUS=='APPROVED'}}"  catchtap="cancelSign" data-item="{{item}}" data-index="{{index}}"><mp-icon icon="delete-on" color="#717D9B" size="{{14}}"></mp-icon> 取消送签</view>
+          <view wx:else catchtap="toSign" data-item="{{item}}" data-index="{{index}}"><mp-icon icon="share" color="#717D9B" size="{{14}}"></mp-icon> 送签</view>
+        </view>
+    </view>
+</block>

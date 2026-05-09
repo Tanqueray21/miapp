@@ -1,0 +1,14 @@
+<l-loading id="linLoading" l-container-class="l-container" bg-color="#f3f3f3" z-index="776" opacity="1"
+  show="{{showLoading}}" full-screen="{{true}}" type="flip">
+</l-loading>
+<l-card wx:for="{{roomList}}" wx:key="ROOM_ID" type="primary" plaintext="{{true}}" data-room="{{item}}"
+  bindtap="getRoomDetail"
+  title="{{item.AREA_NAME+item.BUILD_NAME+'栋'+item.ROOM_NAME + ' | ' + (item.ROOM_SEX==='M'?'男':'女')}}">
+  <view style="white-space:pre-wrap">
+    床位：{{item.BED_COUNT}} | {{item.ROOM_DL_TYPE}}
+    可入住人数：{{item.AVAILABLE_COUNT}} | 已住人数：{{item.PEOPLE_COUNT}} | 剩余：{{item.REST_COUNT}}
+    分配标准：{{item.ROOM_ASSIGN_TYPE?item.ROOM_ASSIGN_TYPE:''}}
+    属性：{{item.ROOM_PROPERTY?item.ROOM_PROPERTY:''}}
+    备注：{{item.ROOM_DETAIL?item.ROOM_DETAIL:''}}
+  </view>
+</l-card>

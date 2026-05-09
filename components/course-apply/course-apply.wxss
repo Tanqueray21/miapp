@@ -1,0 +1,17 @@
+/* components/course-apply/course-apply.wxss */
+.lclass{
+  border-radius: 25rpx !important;
+  margin-top: 20rpx !important;
+  margin-bottom: 20rpx !important;
+}
+
+.desc{
+  display: flex;
+  flex-direction: row;
+}
+
+.btn{
+  margin-top: 20rpx;
+  margin-right: 40rpx;
+  float: right;
+}

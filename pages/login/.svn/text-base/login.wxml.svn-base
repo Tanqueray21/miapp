@@ -1,0 +1,23 @@
+<view class="container">
+	<image class="logo" src="../../images/logo.png"></image>
+	<view style="margin-top:100rpx">
+    <l-form-item label="公司" name="ASSET_STATUS" l-form-label-class="l-form-label-class" >
+   <view class="selectContent" >
+    <select-lov  options="{{companyCodeList}}" isRequired="true" bind:mySelectItem='bindChangeCompany' name='company' showkey='name' > </select-lov>
+   <!-- <select-company class="select" id="select" data-index="1" bind:change="bindChangeCompany">
+   </select-company> -->
+   </view> 
+   <view style="clear: both;"></view>
+  </l-form-item>
+		<l-input l-input-class="l-input-class" width="600" hide-label="{{true}}" value='{{userName}}' bind:lininput="bindUsernameInput" placeholder="AD账号" />
+		<l-input l-input-class="l-input-class" width="600" type="password"  bind:lininput="bindPasswordInput" hide-label="{{true}}" placeholder="AD密码" />
+		<l-checkbox-group l-class='l-checkbox-class' bind:linchange="onChangeTap">
+			<l-checkbox checked="{{rememberAD}}">记住账号</l-checkbox>
+		</l-checkbox-group>
+	</view>
+	<l-button bind:tap="login" width="600" style="margin-top:30rpx" size="large">登录</l-button>
+	<view class="slogan">
+		<view> <text>管理移动化：让信息触手可及</text></view>
+		<text>Let the information at your fingertips</text>
+	</view>
+</view>

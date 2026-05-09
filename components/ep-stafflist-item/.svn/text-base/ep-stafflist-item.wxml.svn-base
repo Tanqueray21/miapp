@@ -1,0 +1,36 @@
+<wxs src="../../wxs/index.wxs" module="filter" />
+<block wx:for="{{itemList}}" wx:key="ID"  wx:for-index="index" wx:for-item="item">
+    <view class="ep-stafflist-item"  data-index="{{index}}">
+        <view class="hd">
+          <view wx:if="{{backType!='DAILY'}}" class="font-size24">出行单 {{item.DOCNO}}</view>
+          <view wx:else class="font-size24">日常监测单 {{item.ID}}</view>
+        </view>
+        <view class="hd-status">
+              <text wx:if="{{item.STAFFAUDIT_STATUS=='WAITING'}}" class="ongoing-col-tag tag">防疫申请审核中</text>
+              <mp-icon wx:if="{{item.STAFFAUDIT_STATUS=='REJECTED'}}" catchtap="showErrMessage" type="field" icon="info" color="#de5c5c" size="{{24}}" class="icon" data-item="{{item}}" data-index="{{index}}"></mp-icon>
+              <text wx:if="{{item.STAFFAUDIT_STATUS=='REJECTED'}}" catchtap="showErrMessage"  data-item="{{item}}" data-index="{{index}}" class="warn-col-tag tag">审核不通过</text>
+              <text wx:if="{{item.STAFFAUDIT_STATUS=='APPROVED'}}" class="green-col-tag tag">审核通过</text>
+              <text wx:if="{{item.STAFFAUDIT_STATUS=='NEW' || item.STAFFAUDIT_STATUS=='CANCELED' ||!item.STAFFAUDIT_STATUS}}" class="grey-col-tag tag">待送签</text>
+              <text  class="{{item.riskDegree!='无风险' && item.riskDegree!='低风险'?'warn-col-tag':'grey-col-tag'}} tag">{{item.riskDegree}}</text>
+        </view>
+        <view class="main">
+            <view class="apply-detail" wx:if="{{backType!='DAILY'}}"  catchtap="toStaffDetail" data-item="{{item}}">
+              <view class="left-bold">{{filter.format(item.PLAN_OUT_TIME, 'MM/DD')}}<text class="dotted-line">------------</text>{{filter.format(item.PLAN_BACK_TIME, 'MM/DD')}}</view>
+              <view class="right-bold">
+                  <view>{{item.D_PROVINCE}}</view>
+                  <view>{{item.D_CITY}}{{item.D_REGION}}</view>
+              </view>
+            </view>
+            <view class="apply-detail" wx:else >
+              <view class="bold  {{item.HEALTH_CODE=='绿码'?'green-col':item.HEALTH_CODE=='黄码'?'yellow-col':'warn-col'}}">{{item.HEALTH_CODE}}</view>
+              <view class="bold {{item.NUCLEIC_ACID_TEST=='阳性'?'warn-col':'green-col'}}">核酸{{item.NUCLEIC_ACID_TEST}}</view>
+            </view>
+        </view>
+        <view class="ft">
+          <view catchtap="showSignProgress"  data-item="{{item}}" data-index="{{index}}"><mp-icon icon="contacts" color="#fff" size="{{18}}"></mp-icon> 显示审批主管</view>
+          <view wx:if="{{item.STAFFAUDIT_STATUS=='WAITING' || item.STAFFAUDIT_STATUS=='APPROVED'}}" catchtap="cancelSign" data-item="{{item}}" data-index="{{index}}"><mp-icon icon="delete-on" color="#717D9B" size="{{14}}"></mp-icon> 取消送签</view>
+          <view wx:else catchtap="toSign" data-item="{{item}}" data-index="{{index}}"><mp-icon icon="share" color="#717D9B" size="{{14}}" ></mp-icon> 送签</view>
+        </view>
+    </view>
+    
+</block>

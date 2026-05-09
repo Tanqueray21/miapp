@@ -1,0 +1,47 @@
+<l-form name="searchData" l-form-btn-class="l-form-btn-class">
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass">
+    <l-list title="掃碼查詢" l-content-class="title" image="/images/scan.png" bind:lintap="scanCode" />
+  </l-card>
+  <l-card type="primary" plaintext="{{true}}" l-class="lclass">
+    <view>
+      <view class="content">
+        <l-form-item l-form-label-class="l-form-label-class" label="单据号" name="md_no">
+          <l-input hide-label id="md_no" value="{{searchData.md_no}}" bind:linblur="mdnoKeyIn"
+            bind:linclear="clearMDnoInput" clear="{{true}}" showRow="{{false}}" />
+        </l-form-item>
+        <l-form-item l-form-label-class="l-form-label-class" label="機種名" name="machine">
+          <!-- <l-input hide-label id="machine" value="{{searchData.machine}}" bind:linblur="machineKeyIn"
+            bind:linclear="clearMachineInput" clear="{{true}}" showRow="{{false}}" /> -->
+          <l-textarea hide-label border="{{false}}" auto-height="{{true}}" id="machine" value="{{searchData.machine}}"
+            bind:lininput="machineKeyIn" bind:linclear="clearMachineInput" indicator="{{false}}" clear="{{true}}" showRow="{{false}}" />
+        </l-form-item>
+        <l-form-item l-form-label-class="l-form-label-class" label="單據類型:" name="is_outside">
+          <select wx:if="{{typeList.length>0}}" class="select" id="select-types" options="{{typeList}}"
+            key="VALUE" text="NAME" data-index="1" bind:change="selectType"></select>
+        </l-form-item>
+        <l-form-item l-form-label-class="l-form-label-class" label="單據狀態:" name="status">
+          <select wx:if="{{statusList.length>0}}" class="select" id="select-status" options="{{statusList}}"
+            key="STATUS" text="CNSTATUS" data-index="1" bind:change="selectStatus"></select>
+        </l-form-item>
+        <l-form-item l-form-label-class="l-form-label-class" label="開始日期" name="s_create_date"
+          wx:if="{{page == 'search'}}">
+          <picker class="time-picker" mode="date" id="s_create_date" value="{{searchData.s_create_date}}"
+            bindchange="stimeChange">
+            <view style="width:100%"><text decode="{{true}}">&nbsp;{{searchData.s_create_date}}</text></view>
+          </picker>
+        </l-form-item>
+        <l-form-item l-form-label-class="l-form-label-class" label="結束日期" name="e_create_date"
+          wx:if="{{page == 'search'}}">
+          <picker class="time-picker" mode="date" id="e_create_date" value="{{searchData.e_create_date}}"
+            bindchange="etimeChange">
+            <view style="width:100%"><text decode="{{true}}">&nbsp;{{searchData.e_create_date}}</text></view>
+          </picker>
+        </l-form-item>
+      </view>
+    </view>
+  </l-card>
+  <view slot="submit" class="form-btn-class">
+    <l-button bind:lintap="save" size="medium" bind:lintap="reset">重置</l-button>
+    <l-button bind:lintap="save" size="medium" bind:lintap="search">查询</l-button>
+  </view>
+</l-form>

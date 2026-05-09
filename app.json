@@ -1,0 +1,96 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/application/application",
+    "pages/asset/asset",
+    "pages/asset/first-check/first-check",
+    "pages/asset/wait-list/wait-list",
+    "pages/asset/search-page/search-page",
+    "pages/asset/second-check/second-check",
+    "pages/asset/wait-second-list/wait-second-list",
+    "pages/asset/profit/profit",
+    "pages/asset/profit-list/profit-list",
+    "pages/asset/transaction-history/transaction-history",
+    "pages/eks/eks",
+    "pages/eks/maintain/maintain",
+    "pages/eks/wait-list/wait-list",
+    "pages/eks/create-temp-maintain/create-temp-maintain",
+    "pages/eks/fixture-list/fixture-list",
+    "pages/eks/fixture-in-out/fixture-in-out",
+    "pages/eks/fixture-operate-log/fixture-operate-log",
+    "pages/eks/fixture-repair-scrap/fixture-repair-scrap",
+    "pages/eks/sfcs-repairscarp-list/sfcs-repairscarp-list",
+    "pages/test/test"
+  ],
+  "subpackages": [
+    {
+      "root": "hr",
+      "name": "人事",
+      "pages": [
+        "pages/bussiness-card/bussiness-card",
+        "pages/bussiness-card/card/card",
+        "pages/bussiness-card/edit/edit",
+        "pages/newemp-access/newemp-access"
+      ]
+    }
+  ],
+  "requiredPrivateInfos": [
+    "choosePoi"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "昆达微服务",
+    "navigationBarTextStyle": "black"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "useExtendedLib": {
+    "weui": true
+  },
+  "usingComponents": {
+    "l-button": "/miniprogram_npm/lin-ui/button/index",
+    "l-grid": "/miniprogram_npm/lin-ui/grid/index",
+    "l-grid-item": "/miniprogram_npm/lin-ui/grid-item/index",
+    "l-card": "/miniprogram_npm/lin-ui/card/index",
+    "l-input": "/miniprogram_npm/lin-ui/input/index",
+    "l-badge": "/miniprogram_npm/lin-ui/badge/index",
+    "l-calendar": "/miniprogram_npm/lin-ui/calendar/index",
+    "l-collapse": "/miniprogram_npm/lin-ui/collapse/index",
+    "l-collapse-item": "/miniprogram_npm/lin-ui/collapse-item/index",
+    "l-checkbox-group": "/miniprogram_npm/lin-ui/checkbox-group/index",
+    "l-checkbox": "/miniprogram_npm/lin-ui/checkbox/index",
+    "l-list": "/miniprogram_npm/lin-ui/list/index",
+    "l-radio": "/miniprogram_npm/lin-ui/radio/index",
+    "l-radio-group": "/miniprogram_npm/lin-ui/radio-group/index",
+    "l-form": "/miniprogram_npm/lin-ui/form/index",
+    "l-form-item": "/miniprogram_npm/lin-ui/form-item/index",
+    "l-toast": "/miniprogram_npm/lin-ui/toast/index",
+    "l-dialog": "/miniprogram_npm/lin-ui/dialog/index",
+    "l-segment": "/miniprogram_npm/lin-ui/segment/index",
+    "l-segment-item": "/miniprogram_npm/lin-ui/segment-item/index",
+    "l-textarea": "/miniprogram_npm/lin-ui/textarea/index",
+    "l-rate": "/miniprogram_npm/lin-ui/rate/index",
+    "l-image-picker": "/miniprogram_npm/lin-ui/image-picker/index",
+    "l-steps": "/miniprogram_npm/lin-ui/steps/index",
+    "l-step": "/miniprogram_npm/lin-ui/step/index",
+    "l-album": "/miniprogram_npm/lin-ui/album/index",
+    "l-popup": "/miniprogram_npm/lin-ui/popup/index",
+    "l-arc-popup": "/miniprogram_npm/lin-ui/arc-popup/index",
+    "l-icon": "/miniprogram_npm/lin-ui/icon/index",
+    "l-search-bar": "/miniprogram_npm/lin-ui/search-bar/index",
+    "i-loading": "/miniprogram_npm/lin-ui/loading/index",
+    "l-notice-bar": "/miniprogram_npm/lin-ui/notice-bar/index",
+    "l-message": "/miniprogram_npm/lin-ui/message/index",
+    "l-tabs": "/miniprogram_npm/lin-ui/tabs/index",
+    "l-tabpanel": "/miniprogram_npm/lin-ui/tabpanel/index"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于复制内容到剪贴板"
+    },
+    "scope.writeContact": {
+      "desc": "用于添加联系人到手机通讯录"
+    }
+  }
+}

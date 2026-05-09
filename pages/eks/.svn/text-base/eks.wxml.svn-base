@@ -1,0 +1,35 @@
+<l-grid >
+   <l-grid-item id="1"  key="1" slot="1" bind:tap="goToPage">
+        <image class="pic" src="/images/done.png"></image>
+        <view class="text">待保養資料</view>
+     </l-grid-item>
+    <l-grid-item id="2"  key="2" slot="2" bind:tap="goToPage">
+        <image class="pic" src="/images/repair.png"></image>
+        <view class="text">保養</view>
+     </l-grid-item>
+     <l-grid-item id="3"  key="3" slot="3" bind:tap="goToPage" wx:if="{{isSuper}}">
+        <image class="pic" src="/images/new.png"></image>
+        <view class="text">臨時保養</view>
+     </l-grid-item>
+     <l-grid-item id="5"  key="5" slot="5" bind:tap="goToPage" wx:if="{{isEntryOutAuth}}">
+        <image class="pic" src="/images/distribute.png"></image>
+        <view class="text">設備出入庫</view>
+     </l-grid-item>
+     <l-grid-item id="6"  key="6" slot="6" bind:tap="goToPage" wx:if="{{isEntryOutAuth}}">
+        <image class="pic" src="/images/mdapply.png"></image>
+        <view class="text">維修/報廢</view>
+     </l-grid-item>
+     <l-grid-item id="4"  key="4" slot="4" bind:tap="goToPage" wx:if="{{isEntryOutAuth}}">
+        <image class="pic" src="/images/list.png"></image>
+        <view class="text">設備資料</view>
+     </l-grid-item>
+   
+     <l-grid-item id="7"  key="7" slot="7" bind:tap="goToPage" wx:if="{{isEntryOutAuth}}">
+        <image class="pic" src="/images/mdreport.png"></image>
+        <view class="text">維修/報廢資料</view>
+     </l-grid-item>
+     <l-grid-item id="8"  key="8" slot="8" bind:tap="goToPage" wx:if="{{isEntryOutAuth}}">
+        <image class="pic" src="/images/mdreport.png"></image>
+        <view class="text">設備操作記錄</view>
+     </l-grid-item>
+</l-grid>

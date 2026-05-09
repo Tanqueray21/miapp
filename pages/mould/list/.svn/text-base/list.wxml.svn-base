@@ -1,0 +1,26 @@
+<l-segment wx:if="{{page=='mine'}}" active-key="待簽核" scrollable="{{true}}" bind:linchange="changeTabs">
+  <l-segment-item tab="待簽核" key="待簽核" />
+  <l-segment-item tab="簽核中" key="簽核中" />
+  <l-segment-item tab="簽核通過" key="簽核通過" />
+  <l-segment-item tab="在制作" key="在制作" />
+  <l-segment-item tab="待驗收" key="待驗收" />
+  <l-segment-item tab="已驗收" key="已驗收" />
+  <l-segment-item tab="結案" key="結案" />
+</l-segment>
+<block wx:for="{{showList}}" wx:key="index">
+  <view style="margin-top:15rpx">
+    <l-card type="primary" plaintext="{{true}}">
+      <view class="order-content">
+        <view class="md_status">{{item.CNSTATUS}}</view>
+        <view style="margin-left: 12px;">單據編號：{{item.MD_NO}}</view>
+        <view style="margin-left: 12px;">創建時間：{{item.CREATION_DATE}}</view>
+        <view class="machine">機種名：{{item.MACHINE}}</view>
+        <view>工程師：{{item.ENGINEER}}</view>
+      </view>
+      <view class="detail-btn">
+        <l-button size="mini" type="default" data-item="{{item}}" bind:tap="goToDetail">查看詳情</l-button>
+      </view>
+    </l-card>
+  </view>
+</block>
+<view wx:if="{{showList.length == 0}}" class="no-data">—— 没有相關数据 ——</view>

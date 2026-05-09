@@ -1,0 +1,29 @@
+<!--pages/eks/fixture-list.wxml-->
+<view>
+<view class="weui-search-bar">
+    <view class="barbox"> 
+           
+        <icon class="search_in-box" type="search" size="25"></icon>
+      <input hide-label="true"  class="weui-search-bar__input" 
+      placeholder="请输入搜索内容" 
+      model:value="{{searchValue}}" bindinput="change" />
+      
+        <image class="pic" src="/images/scan.png" bindtap='scanCode'  mode='widthFix'></image> 
+    </view> 
+</view>
+<view>
+	<l-card l-class="lclass" wx:for="{{showList}}" wx:key="ID" type="primary" plaintext="{{true}}" data-item="{{item}}"
+		bindtap="getSelfDetail">
+		<view style="white-space:pre-wrap;font-size:30rpx">
+      設備編號:{{item.SERIAL_NUMBER}}<br/>
+      保養名稱：{{item.MAINTAIN_NAME}}<br/>
+      設備名稱：{{item.MACHINE_NAME}}<br/>
+      最近保養時間：{{item.LAST_MAINTAIN_DATE}}<br/>
+      計劃保養時間：{{item.PLAN_NEXTMTN_DATE}}<br/>
+      存放庫位：{{item.BIN_LOCATION==null?' ':item.BIN_LOCATION}}<br/>
+      出/入庫狀態：{{item.IO_STATUS==null?" ":item.IO_STATUS}}<br/>
+		</view>
+	</l-card>
+</view>
+</view>
+

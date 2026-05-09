@@ -1,0 +1,30 @@
+<l-grid>
+   <l-grid-item id="1" key="1" slot="1" bind:tap="goToPage">
+      <image class="pic" src="/images/mdapply.png"></image>
+      <view class="text">治具下单</view>
+   </l-grid-item>
+   <l-grid-item id="2" key="2" slot="2" bind:tap="goToPage">
+      <image class="pic" src="/images/mdmine.png"></image>
+      <view class="text">我的訂單</view>
+   </l-grid-item>
+   <l-grid-item id="3" key="3" slot="3" bind:tap="goToPage">
+      <image class="pic" src="/images/mdsearch.png"></image>
+      <view class="text">單據查詢</view>
+   </l-grid-item>
+   <l-grid-item wx:if="{{isEngineer}}" id="4" key="4" slot="4" bind:tap="goToPage">
+      <image class="pic" src="/images/mdorder.png"></image>
+      <view class="text">确认订单</view>
+   </l-grid-item>
+   <l-grid-item wx:if="{{isEngineer}}" id="5" key="5" slot="5" bind:tap="goToPage">
+      <image class="pic" src="/images/mdtrack.png"></image>
+      <view class="text">进度跟踪</view>
+   </l-grid-item>
+   <l-grid-item wx:if="{{isEngineer}}" id="6" key="6" slot="6" bind:tap="goToPage">
+      <image class="pic" src="/images/mdreport.png"></image>
+      <view class="text">上传資料</view>
+   </l-grid-item>
+   <l-grid-item wx:if="{{isEngineer}}" id="8" key="8" slot="8" bind:tap="goToPage">
+      <image class="pic" src="/images/mdclose.png"></image>
+      <view class="text">結案</view>
+   </l-grid-item>
+</l-grid>

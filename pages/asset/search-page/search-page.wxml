@@ -1,0 +1,42 @@
+<l-form name="content" is-submit-validate="{{isSubmitValidate}}" l-form-btn-class="l-form-btn-class"
+  bind:linsubmit="submit">
+  <l-form-item label="资产编号" name="ASSET_NUMBER" l-form-label-class="l-form-label-class" rules="{{requiredRules}}">
+    <view class="assetNoContent">
+     <l-input id="ASSET_NUMBER" value="{{formData.ASSET_NUMBER}}" label-width="170" hide-label show-row="{{false}}"
+       l-input-class="l-input-class" bind:lininput="assetNumberKeyIn" />
+      <image class="pic" src="/images/search.png" bindtap='search' mode='widthFix'></image>  
+      <image class="pic" src="/images/scan.png" bindtap='scanCode' mode='widthFix'></image>  
+    </view>
+  </l-form-item>
+  <view wx:if="{{formData.ADESCRIPTION}}">
+  <l-form-item label="设备名称" name="ADESCRIPTION" l-form-label-class="l-form-label-class">
+    <l-input id="ADESCRIPTION" value="{{formData.ADESCRIPTION}}" label-width="170" hide-label show-row="{{false}}" disabled="true" l-input-class="l-input-class"/>
+  </l-form-item>
+  <l-form-item label="序列号（S/N）" name="SERIAL_NUMBER" l-form-label-class="l-form-label-class" >
+    <l-input id="SERIAL_NUMBER" value="{{formData.SERIAL_NUMBER}}" label-width="170" hide-label show-row="{{false}}" disabled="true" l-input-class="l-input-class"/>
+  </l-form-item>
+  <l-form-item label="进厂日期" name="DPIS" l-form-label-class="l-form-label-class" >
+    <l-input id="DPIS" value="{{formData.DPIS}}" label-width="170" hide-label show-row="{{false}}" disabled="true" l-input-class="l-input-class"/>
+  </l-form-item>
+  <l-form-item label="保管人" name="NAME" l-form-label-class="l-form-label-class" >
+    <l-input id="NAME" value="{{formData.NAME}}" label-width="170" hide-label show-row="{{false}}" disabled="true" l-input-class="l-input-class"/>
+  </l-form-item>
+  <l-form-item label="区域" name="LOCATION" l-form-label-class="l-form-label-class" >
+    <l-input id="LOCATION" value="{{formData.LOCATION}}" label-width="170" hide-label show-row="{{false}}" disabled="true" l-input-class="l-input-class"/>
+  </l-form-item>
+  <l-form-item label="保管部門" name="DEPT" l-form-label-class="l-form-label-class" >
+    <l-input id="DEPT" value="{{formData.DEPT}}" label-width="170" hide-label show-row="{{false}}" disabled="true" l-input-class="l-input-class"/>
+  </l-form-item>
+  <l-form-item label="部門名稱" name="DEPT_NAME" l-form-label-class="l-form-label-class" >
+    <l-input id="DEPT_NAME" value="{{formData.DEPT_NAME}}" label-width="170" hide-label show-row="{{false}}" disabled="true" l-input-class="l-input-class"/>
+  </l-form-item>
+  <l-form-item label="規格" name="MODEL_NUMBER" l-form-label-class="l-form-label-class" >
+    <l-input id="MODEL_NUMBER" value="{{formData.MODEL_NUMBER}}" label-width="170" hide-label show-row="{{false}}"  l-input-class="l-input-class"/>
+  </l-form-item>
+  <l-form-item label="异动记录" name="" l-form-label-class="l-form-label-class" >
+    <l-button bind:tap="goToCommentPage" data-asset_number='{{formData.ASSET_NUMBER}}' size="mini" type="default">异动记录</l-button>
+  </l-form-item>
+</view>
+</l-form> 
+
+

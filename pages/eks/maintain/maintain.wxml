@@ -1,0 +1,95 @@
+<!--pages/eks/maintain/maintain.wxml-->
+<view >
+<l-form> 
+  <l-form-item label="設備編號" name="serial_number" l-form-label-class="l-form-label-class" >
+    <view class="assetNoContent">
+     <l-input id="dept" label-width="170" hide-label show-row="{{false}}" bind:lininput="serialNumberKeyIn" value="{{SERIAL_NUMBER}}" 
+    l-input-class="l-input-class"/>
+    <image class="pic" src="/images/search.png" bindtap='search' mode='widthFix'></image> 
+      <image class="pic" src="/images/scan.png" bindtap='scanCode' mode='widthFix'></image>  
+    </view>
+  </l-form-item>
+  <view wx:if="{{SERIAL_NUMBER}}">
+  <l-form-item  label="保養類別"    name="pic" l-form-label-class="l-form-label-class" >
+      <view>{{header.MAINTAIN_TYPE}}
+      </view>
+  </l-form-item>
+  <l-form-item  label="保養名稱"    name="pic" l-form-label-class="l-form-label-class" >
+      <view>{{header.MAINTAIN_NAME}}
+      </view>
+  </l-form-item>
+  <l-form-item  label="設備地址"    name="pic" l-form-label-class="l-form-label-class" >
+      <view>{{header.LOCATION}}
+      </view>
+  </l-form-item>
+
+  <l-calendar show="{{calendar.showCalendar}}" default-date="{{calendar.minDate}}" min-date="{{calendar.minDate}}" max-date="{{calendar.maxDate}}" bind:linconfirm="onChangeDate" />
+  <l-form-item label="保養日期" name="EHS_DATE" label-width="250rpx">
+    <l-input hide-label id="EHS_DATE" value="{{header.MAINTAIN_DATE}}" disabled bindtap="showDatePicker">
+      <l-icon slot="right" name="more"></l-icon>
+    </l-input>
+  </l-form-item>
+
+  <view style="display: flex;align-items: center;"  > 
+    <view  style="float: left;vertical-align: middle;min-width: 220rpx !important;">
+    <view style="display: block;padding-left:20rpx;">
+    <view style='color: gray;'>保養項目</view>
+      <l-checkbox-group bind:linchange="ChangeCheckAll" >
+        <l-checkbox   key="1" checked="{{checkAll}}">全选</l-checkbox>
+      </l-checkbox-group>
+    </view>
+    </view>
+
+    <view style="float: left;padding-left: 8rpx;">
+      <l-checkbox-group bind:linchange="clickMaintainItem"  wx:for="{{maintainList}}" wx:key="index" wx:for-item="item">
+        <l-checkbox wx:key="{{item.SEQ}}" checked="{{item.checked}}" key="{{item.SEQ}}">
+          {{item.MAINTAIN_DETAIL_ITEM }}
+        </l-checkbox>
+    </l-checkbox-group>
+  </view>
+</view>
+<view style="clear: both;border-bottom:solid 1rpx #eee;"></view>
+<!-- </l-form-item> -->
+  <l-form-item  wx:if="{{isUploadImg}}" label="保養圖片"    name="pic" l-form-label-class="l-form-label-class" >
+<l-image-picker size-type="compressed" source-type="camera" urls="{{imgUrls2}}" count="5"  l-class="image" 
+    data-type="side"  bind:linchange="addImage" bind:linremove="removeImage" />
+  </l-form-item>
+
+  <l-form-item label="备注" name="COMMENTS" l-form-label-class="l-form-label-class">
+    <l-textarea   label-width="170"  show-row="{{false}}" 
+    value="{{header.remark}}" indicator="{{false}}"  bind:lininput="changeComment" auto-height="{{true}}"/>
+  </l-form-item>
+</view> 
+  </l-form> 
+  <view class="submit"  wx:if="{{SERIAL_NUMBER}}">
+  <l-button bind:tap="submit" width="600" style="margin-top:30rpx" size="large">提交</l-button>
+</view> 
+
+
+
+
+<!--用于图片压缩的canvas画布，不在页面中展示，且id固定不可变-->
+<view class="canvas-view" >
+  <canvas 
+    style="width:{{compressImageSize.width}}px; height: {{compressImageSize.height}}px;position: absolute; z-index: -1; left: -10000rpx;; top: -10000rpx;"
+    canvas-id="zipCanvas0"
+  ></canvas>
+  <canvas 
+    style="width:{{compressImageSize.width}}px; height: {{compressImageSize.height}}px;position: absolute; z-index: -1; left: -10000rpx;; top: -10000rpx;"
+    canvas-id="zipCanvas1"
+  ></canvas>
+  <canvas 
+    style="width:{{compressImageSize.width}}px; height: {{compressImageSize.height}}px;position: absolute; z-index: -1; left: -10000rpx;; top: -10000rpx;"
+    canvas-id="zipCanvas2"
+  ></canvas>
+  <canvas 
+    style="width:{{compressImageSize.width}}px; height: {{compressImageSize.height}}px;position: absolute; z-index: -1; left: -10000rpx;; top: -10000rpx;"
+    canvas-id="zipCanvas3"
+  ></canvas>
+  <canvas 
+    style="width:{{compressImageSize.width}}px; height: {{compressImageSize.height}}px;position: absolute; z-index: -1; left: -10000rpx;; top: -10000rpx;"
+    canvas-id="zipCanvas4"
+  ></canvas>
+</view>
+
+</view>

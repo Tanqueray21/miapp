@@ -1,0 +1,192 @@
+<!--pages/badMaterial/detail/detail.wxml-->
+<!-- <text>pages/badMaterial/detail/detail.wxml</text> -->
+<l-form name="formData" l-form-btn-class="l-form-btn-class">
+  <l-card plaintext="{{true}}" title="基本信息">
+    <block wx:if="{{formData.ID!==''}}">
+      <l-form-item l-form-label-class="l-form-label-class" label="单据编号" name="BILL_NO" rules="{{requiredRules}}">
+        <l-input hide-label value="{{formData.ID}}" disabled="{{true}}" showRow="{{false}}" placeholder="单据编号" />
+      </l-form-item>
+    </block>
+
+    <l-form-item l-form-label-class="l-form-label-class" label="料号" name="PART_NO" rules="{{requiredRules}}">
+      <l-input hide-label value="{{formData.PART_NO}}" disabled="{{!canEdit}}" showRow="{{false}}" placeholder="请输入物料料号" clear="{{true}}" bind:linblur="inputPartNo"/>
+    </l-form-item>
+
+    <l-form-item l-form-label-class="l-form-label-class" label="机种" name="MODEL" rules="{{requiredRules}}">
+      <l-input hide-label value="{{formData.MODEL}}" disabled="{{!canEdit}}" showRow="{{false}}" placeholder="请输入机种" clear="{{true}}" bind:lininput="inputModel"/>
+    </l-form-item>
+
+    <l-form-item l-form-label-class="l-form-label-class" label="材料类别" name="MATERIAL_TYPE" rules="{{requiredRules}}">
+      <l-input hide-label value="{{formData.MATERIAL_TYPE}}" disabled="{{!canEdit}}" showRow="{{false}}" placeholder="请输入材料类别" clear="{{true}}" bind:lininput="inputMaterialType"/>
+    </l-form-item>
+
+    <block wx:if="{{canEdit}}">
+      <!-- 可编辑 -->
+      <l-form-item l-form-label-class="l-form-label-class" label="供应商" name="VENDOR" rules="{{requiredRules}}">
+        <view class="select-content">
+          <select wx:if="{{vendorList.length>0}}" class="select" id="select-vendor" options="{{vendorList}}" key="VENDOR_DESCRIPTION" text="VENDOR_DESCRIPTION" data-index="1" bind:change="selectVendor" defaultOption="{{ {id:formData.VENDOR, name:formData.VENDOR} }}">
+          </select>
+        </view>
+      </l-form-item>
+    
+      <l-form-item l-form-label-class="l-form-label-class" label="制造商" name="MAKER" rules="{{requiredRules}}">
+        <view class="select-content">
+          <select wx:if="{{makerList.length>0}}" class="select" id="select-maker" options="{{makerList}}" key="MAKER_DESCRIPTION" text="MAKER_DESCRIPTION" data-index="1" bind:change="selectMaker" defaultOption="{{ {id:formData.MAKER, name:formData.MAKER} }}">
+          </select>
+        </view>
+      </l-form-item>
+    </block>
+    <block wx:else>
+      <!-- 只读 -->
+      <l-form-item l-form-label-class="l-form-label-class" label="供应商" name="VENDOR" rules="{{requiredRules}}">
+        <l-input hide-label value="{{formData.VENDOR}}" disabled="{{true}}" showRow="{{false}}" />
+      </l-form-item>
+
+      <l-form-item l-form-label-class="l-form-label-class" label="制造商" name="MAKER" rules="{{requiredRules}}">
+        <l-input hide-label value="{{formData.MAKER}}" disabled="{{true}}" showRow="{{false}}" />
+      </l-form-item>
+    </block>
+
+    <l-form-item l-form-label-class="l-form-label-class" label="不良描述" name="DEFECT_DESCRIPTION" rules="{{requiredRules}}">
+      <l-textarea value="{{formData.DEFECT_DESCRIPTION}}" disabled="{{!canEdit}}" indicator="{{true}}" maxlength="500" placeholder="请描述一下不良状态..." auto-height="{{true}}" border="{{false}}" hide-label show-row="{{false}}" bind:lininput="inputDefectDesc"/>
+    </l-form-item>
+
+    <l-form-item l-form-label-class="l-form-label-class" label="不良数量" name="DEFECT_QUANTITY" rules="{{requiredRules}}">
+      <l-input hide-label id="DEFECT_QUANTITY" type="number" value="{{formData.DEFECT_QUANTITY}}" disabled="{{!canEdit}}" showRow="{{false}}" placeholder="请输入不良数量" clear="{{false}}" required="{{true}}" bind:lininput="inputDefectQTY" />
+    </l-form-item>
+
+    <l-form-item l-form-label-class="l-form-label-class" label="不良品D/C" name="DATE_CODE" rules="{{requiredRules}}">
+      <l-input hide-label value="{{formData.DATE_CODE}}" disabled="{{!canEdit}}" showRow="{{false}}" placeholder="请输入不良品D/C" clear="{{true}}" bind:lininput="inputDateCode"/>
+    </l-form-item>
+
+    <l-form-item l-form-label-class="l-form-label-class" label="不良图片" name="DEFECT_IMAGE" rules="{{requiredRules}}">
+      <block wx:if="{{canUploadImage}}">
+        <l-image-picker size="2" urls="{{defectImagesUrls}}" bind:linchange="addImage" bind:linremove="removeImage" />
+      </block>
+      <block wx:else>
+        <l-album custom-row-number="{{true}}" every-row-number="2" single-size="158" urls='{{defectImagesUrls}}'>
+        </l-album>
+      </block>
+    </l-form-item>
+
+    <block wx:if="{{canAssignQE}}">
+      <l-form-item l-form-label-class="l-form-label-class" label="QE" name="ASSIGNED_QE" rules="{{requiredRules}}">
+        <select wx:if="{{qeList.length>0}}" class="select" id="select-qe" options="{{qeList}}" key="EMPNO" text="NICK_NAME" data-index="1" bind:change="selectQE" defaultOption="{{ {id:formData.ASSIGNED_QE} }}">
+        </select>
+      </l-form-item>
+    </block>
+    <block wx:else>
+      <!-- 只读 -->
+      <l-form-item l-form-label-class="l-form-label-class" label="QE" name="ASSIGNED_QE" rules="{{requiredRules}}">
+        <l-input hide-label value="{{assignQEName}}" disabled="{{true}}" showRow="{{false}}" />
+      </l-form-item>
+    </block>
+
+    <l-form-item l-form-label-class="l-form-label-class" label="其他" name="OTHERS">
+      <l-input hide-label value="{{formData.OTHERS_REMARK}}" disabled="{{!canEdit}}" showRow="{{false}}" placeholder="" clear="{{true}}" bind:lininput="inputOthersRemark"/>
+    </l-form-item>
+
+    <block wx:if="{{canJudge}}">
+      <l-form-item l-form-label-class="l-form-label-class" label="不良责任" name="RESPONSIBILITY" rules="{{requiredRules}}">
+        <l-radio-group disabled="{{!canJudge}}" placement="column" style="position:relative;left:20rpx;" current="PID" none-checked="{{false}}" bind:linchange="selectResponsibility">
+          <l-radio key="VID" placement="left">VID</l-radio>
+          <l-radio key="PID" placement="left">PID</l-radio>
+        </l-radio-group>
+      </l-form-item>
+    </block>
+
+    <block wx:if="{{canAssignSQE}}">
+      <l-form-item l-form-label-class="l-form-label-class" label="SQE" name="ASSIGNED_SQE" rules="{{requiredRules}}">
+        <select wx:if="{{sqeList.length > 0}}" class="select" id="select-sqe" options="{{sqeList}}" key="EMPNO" text="NICK_NAME" data-index="1" bind:change="selectSQE" defaultOption="{{ {id:formData.ASSIGNED_SQE} }}">
+        </select>
+      </l-form-item>
+    </block>
+    <block wx:elif="{{showAssignSQE}}">
+      <!-- 只读 -->
+      <l-form-item l-form-label-class="l-form-label-class" label="SQE" name="ASSIGNED_SQE" rules="{{requiredRules}}">
+        <l-input hide-label value="{{assignSQEName}}" disabled="{{true}}" showRow="{{false}}" />
+      </l-form-item>
+    </block>
+
+    <!-- <block wx:if="{{action !== 'new' && action !== 'draft'}}"> -->
+      <l-form-item l-form-label-class="l-form-label-class" label="QE判定说明" name="JUDGE_REMARK_QE" >
+        <l-textarea value="{{formData.JUDGE_REMARK_QE}}" disabled="{{!(action === 'qe')}}" indicator="{{true}}" maxlength="500" placeholder="QE判定说明..." auto-height="{{true}}" border="{{false}}" hide-label show-row="{{false}}" bind:lininput="inputJudgeRemarkQE"/>
+      </l-form-item>
+
+      <!-- <l-form-item l-form-label-class="l-form-label-class" label="结果判定" name="JUDEE_RESULT" rules="{{requiredRules}}">
+        <l-radio-group disabled="{{!canJudge}}" placement="column" style="position:relative;left:20rpx;" current="-1" bind:linchange="actionSelect">
+          <l-radio key="0" placement="left">提交</l-radio>
+          <l-radio key="1" placement="left">退件</l-radio>
+          <l-radio key="2" placement="left">重新指定</l-radio>
+        </l-radio-group>
+      </l-form-item> -->
+    <!-- </block> -->
+
+    <!-- <block wx:if="{{action !== 'new' && action !== 'draft' && action !== 'qe'}}"> -->
+      <l-form-item l-form-label-class="l-form-label-class" label="SQE判定说明" name="JUDGE_REMARK_SQE" >
+        <l-textarea value="{{formData.JUDGE_REMARK_SQE}}" disabled="{{!(action === 'sqe')}}" indicator="{{true}}" maxlength="500" placeholder="SQE判定说明..." auto-height="{{true}}" border="{{false}}" hide-label show-row="{{false}}" bind:lininput="inputJudgeRemarkSQE" />
+      </l-form-item>
+    <!-- </block> -->
+    
+
+    <l-form-item l-form-label-class="l-form-label-class" label="创建者" name="CREATE_BY" rules="{{requiredRules}}">
+      <l-input hide-label value="{{formData.CREATE_BY}}" disabled="{{true}}" showRow="{{false}}" placeholder="" clear="{{true}}" />
+    </l-form-item>
+
+    <l-form-item l-form-label-class="l-form-label-class" label="创建时间" name="CREATE_TIME" rules="{{requiredRules}}">
+      <l-input hide-label value="{{formData.CREATE_TIME_S}}" disabled="{{true}}" showRow="{{false}}" placeholder="" clear="{{true}}" />
+    </l-form-item>
+
+  </l-card>
+
+  <block wx:if="{{action === 'new' || action === 'draft'}}">
+    <l-grid row-num="2">
+      <l-grid-item key="save" slot="save">
+        <l-button bind:tap="submit" data-type="save">保存</l-button>
+      </l-grid-item>
+      <l-grid-item key="send" slot="send">
+        <l-button bind:tap="submit" data-type="toQE">送签</l-button>
+      </l-grid-item>
+    </l-grid>
+  </block>
+
+  <block wx:if="{{action === 'qe'}}">
+    <l-grid row-num="2">
+      <l-grid-item key="accept" slot="accept">
+        <l-button bind:tap="submit" data-type="qeAccept">通过</l-button>
+    </l-grid-item>
+    <l-grid-item key="reject" slot="reject">
+        <l-button bind:tap="submit" data-type="rejectToPL">退回PL</l-button>
+    </l-grid-item>
+    <l-grid-item key="close" slot="close">
+        <l-button bind:tap="submit" data-type="qeClose">中止</l-button>
+    </l-grid-item>
+    <l-grid-item key="forward" slot="forward">
+        <l-button bind:tap="submit" data-type="forward">转交</l-button>
+    </l-grid-item>
+    </l-grid>
+  </block>
+
+  <block wx:if="{{action === 'sqe'}}">
+    <l-grid row-num="3">
+      <l-grid-item key="accept" slot="accept">
+        <l-button bind:tap="submit" data-type="sqeAccept">通过</l-button>
+    </l-grid-item>
+    <l-grid-item key="reject" slot="reject">
+        <l-button bind:tap="submit" data-type="rejectToQE">退回QE</l-button>
+    </l-grid-item>
+    <l-grid-item key="forward" slot="forward">
+        <l-button bind:tap="submit" data-type="forward">转交</l-button>
+    </l-grid-item>
+    </l-grid>
+  </block>
+
+  <block wx:if="{{action === 'admin'}}">
+    <l-grid row-num="1">
+      <l-grid-item key="save" slot="save">
+        <l-button bind:tap="submit" data-type="forward">保存</l-button>
+      </l-grid-item>
+    </l-grid>
+  </block>
+
+</l-form>

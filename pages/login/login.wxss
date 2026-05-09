@@ -1,0 +1,42 @@
+.container{
+  width: 100%;
+  min-height: 900rpx;
+  height: 100%;
+  background:#ffffff;
+  display: flex;
+  flex-direction:column;
+  padding: 0;
+  overflow-y:hidden;
+  font-size: 28rpx;
+}
+
+.logo{
+  width: 580rpx;
+  height: 144rpx;
+  margin-top:128rpx;
+  margin-left: 40rpx;
+}
+
+.input_from{
+  display: flex;
+  justify-content: flex-start;
+}
+
+.slogan{
+  color: #2E5485;
+  font-size: 30rpx;
+  position: fixed;
+  text-align: center;
+  bottom: 20px;
+  /* width: calc(100% - 64px); */
+}
+
+.l-input-class{
+  font-size: 38rpx;
+}
+.l-form-label-class view{font-size:36rpx;color:gray;}
+.selectContent{color:black}
+.l-checkbox-class{margin-top: 20rpx;}
+.radio_label{font-size:36rpx;color:gray;padding-right:20rpx;}
+.radio_text{font-size:36rpx;padding-right:60rpx;}
+.radio_group{height: 74rpx;margin-top: 26rpx;}

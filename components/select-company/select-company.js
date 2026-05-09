@@ -1,0 +1,89 @@
+const { default: boolean } = require("../../miniprogram_npm/lin-ui/common/async-validator/validator/boolean");
+const util = require("../../utils/util");
+const auth = require('../../core/auth');
+
+Component({
+  properties: {
+    options: {
+      type: Array,
+      value: []
+    },
+    defaultOption: {
+      type: Object,
+      value: {
+        id:' ',
+        name:' '
+      }
+    },
+    key: {
+      type: String,
+      value: 'id'
+    },
+    text: {
+      type: String,
+      value: 'name'
+    },
+  },
+  data: {
+    result: [],
+    isShow: false,
+    current: {}
+  },
+  methods: {
+    optionTap(e) {   
+      let dataset = e.target.dataset   
+      this.setData({
+        current: dataset,
+        isShow: false
+      });
+
+      // 调用父组件方法，并传参
+      this.triggerEvent("change", { ...dataset })
+    },
+    openClose() {
+      this.setData({
+        isShow: !this.data.isShow
+      })
+    },
+
+    // 此方法供父组件调用
+    close() {
+      this.setData({
+        isShow: false
+      })
+    },
+    clean() {
+      this.setData({
+        current: {}
+      })
+    },
+    set(e) {
+      this.setData({
+        current: e
+      })
+    },
+    
+  },
+  lifetimes: {
+   async attached() {
+      // 属性名称转换, 如果不是 { id: '', name:'' } 格式，则转为 { id: '', name:'' } 格式     
+      let result = [];
+      let res=await  auth.getCompany();
+      if(res){
+        let companys=res.data;
+        for (let item of companys) {
+          result.push({ id:item.COMPANYID, name:item.COMPANYID });
+        }
+      }
+      this.setData({
+        result: result
+      })
+      if (!util.isNull(this.data.defaultOption.id)){
+        let currentData = this.data.result.filter(m => m.id === this.data.defaultOption.id); 
+        this.setData({
+          current: Object.assign({}, currentData[0])
+        })
+      }
+    }
+  }
+})

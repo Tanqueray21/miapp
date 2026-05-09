@@ -1,0 +1,117 @@
+/* pages/epidemic/outing/outingdetail/outingdetail.wxss */
+.submit{
+  margin: 100rpx auto;
+  background-color:#2a82e4 !important;
+}
+.cell-item{
+  text-align: center;
+  height: 100rpx;
+  line-height: 100rpx;
+  vertical-align: middle;
+  width: 100%;
+  border-top: #f5f5f5 1rpx solid;
+  margin: 0 30rpx;
+}
+.cell-title{
+  text-align: left;
+}
+.sign{
+  position: relative;
+  background-color: #cccccc;
+  width: 640rpx;
+  height: 300rpx;
+  margin: 30rpx 55rpx;
+}
+.sign image{
+  width: 640rpx;
+  height: 300rpx;
+  background-size: 100% 100%;
+}
+.sign button{
+  position: absolute;
+  bottom: 20rpx;
+  right: 20rpx;
+  color: #0394F0;
+}
+
+.blue{
+  color: #2a82e4;
+}
+.section{
+  margin-bottom: 15rpx;
+}
+.weui-half-screen-dialog{
+  max-height: 99%;
+}
+.my-dialog{
+  height: 800rpx;
+}
+.btns{
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+.btns button{
+  width: 250rpx;
+  height: 80rpx;
+}
+checkbox .wx-checkbox-input {
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  }
+  /*checkbox选中后样式 */
+  checkbox .wx-checkbox-input.wx-checkbox-input-checked {
+  background: #0394F0;
+  border-color:#0394F0;
+  }
+  /*checkbox选中后图标样式 */
+  checkbox .wx-checkbox-input.wx-checkbox-input-checked::before {
+  width: 20rpx;
+  height: 20rpx;
+  line-height: 20rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #fff;
+  background: transparent;
+  transform: translate(-50%, -50%) scale(1);
+  -webkit-transform: translate(-50%, -50%) scale(1);
+  }
+
+/* 签名 */
+.my-sign{
+  width: auto;
+  height: 300rpx;
+  overflow: hidden;
+}
+.canvas{
+  background-color: #cccccc;
+  width: 640rpx;
+  height: 300rpx;
+  /* margin: 30rpx auto; */
+}  
+
+
+  
+.btn-wrap{
+  display: block;
+  width:100%;
+  height: 100rpx;
+  margin: 20rpx 0;
+  position: relative;
+}
+  
+.btn-wrap button{
+  width: 43%;
+} 
+/* 签名 */
+
+
+.star .weui-label:before {
+  content: '* ';
+  color: red;
+}
+.star .weui-uploader__title:before {
+  content: '* ';
+  color: red;
+}

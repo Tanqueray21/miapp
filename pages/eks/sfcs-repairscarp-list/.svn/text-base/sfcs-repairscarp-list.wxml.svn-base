@@ -1,0 +1,58 @@
+<!--pages/eks/fixture-repairScarp-list/fixture-repairScarp-list.wxml-->
+<view> 
+  <view class="weui-search-bar">
+    <view class="barbox"> 
+           
+        <icon class="search_in-box" type="search" size="25"></icon>
+      <input hide-label="true"  class="weui-search-bar__input" 
+      placeholder="请输入搜索内容" 
+      model:value="{{SERIAL_NUMBER}}" bindinput="change" />
+      
+        <image class="pic" src="/images/scan.png" bindtap='scanSerialNumber'  mode='widthFix'></image> 
+    </view> 
+</view>
+
+
+  <l-tabs bind:linchange="changeTabs" 
+  l-line-class="l-line-class"  wx:if="{{SERIAL_NUMBER!=null}}" l-active-class="l-active-class">
+        <l-tabpanel tab="維修記錄"  key="one" slot="one">
+          <view class="tab-content">
+            <view   class="sub-table-box no-record-view"  wx:if="{{repairList.length==0}}">無維修記錄</view>
+            <view   class="sub-table-box" wx:if="{{repairList.length>0}}">
+            <view class="sub-table">
+            <view class="sub-tr">
+            <view class="sub-th">時間</view>
+            <view class="sub-th">作業人員</view>
+            <view class="sub-th">作業描述</view>
+            </view>
+            <view class="sub-tr" wx:for="{{repairList}}" wx:key="ID" data-item="{{item}}">
+            <view class="sub-td">{{item.OPERATE_DATE}}</view>
+            <view class="sub-td">{{item.EMPNO}}</view>
+            <view class="sub-td" style='word-wrap : break-word '>{{item.DESCRIPTION}}</view>
+            </view>
+            </view>
+            </view>
+          </view>
+        </l-tabpanel>
+        <l-tabpanel tab="報廢記錄"   key="two" slot="two">
+          <view class="tab-content">
+            <view   class="sub-table-box no-record-view"  wx:if="{{scrapList.length==0}}">無報廢記錄</view>
+          
+            <view   class="sub-table-box"  wx:if="{{scrapList.length>0}}">
+            <view class="sub-table">
+            <view class="sub-tr">
+            <view class="sub-th">時間</view>
+            <view class="sub-th">作業人員</view>
+            <view class="sub-th">作業描述</view>
+            </view>
+            <view class="sub-tr"  wx:for="{{scrapList}}" wx:key="ID" data-item="{{item}}">
+            <view class="sub-td">{{item.OPERATE_DATE}}</view>
+            <view class="sub-td">{{item.EMPNO}}</view>
+            <view class="sub-td" style='word-wrap : break-word '>{{item.DESCRIPTION}}</view>
+            </view>
+            </view>
+            </view>
+          </view>
+        </l-tabpanel>
+      </l-tabs>
+</view>

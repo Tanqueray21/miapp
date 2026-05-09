@@ -1,0 +1,17 @@
+/* pages/badMaterial/search/search.wxss */
+.l-class {
+  border-radius: 25rpx !important;
+  margin-top: 20rpx !important;
+  /* font-weight: bold; */
+}
+
+.l-form-label-class {
+  font-weight: bold;
+}
+
+.form-btn-class {
+  margin-top: 30rpx;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+}

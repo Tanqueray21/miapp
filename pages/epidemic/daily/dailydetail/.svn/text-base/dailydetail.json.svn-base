@@ -1,0 +1,16 @@
+{
+  "navigationBarTitleText": "综合防疫单编辑",
+  "usingComponents": {
+    "mp-form-page": "weui-miniprogram/form-page/form-page",
+    "mp-form": "weui-miniprogram/form/form",
+    "mp-cells": "weui-miniprogram/cells/cells",
+    "mp-cell": "weui-miniprogram/cell/cell",
+    "mp-checkbox-group": "weui-miniprogram/checkbox-group/checkbox-group",
+    "mp-checkbox": "weui-miniprogram/checkbox/checkbox",
+    "mp-uploader": "weui-miniprogram/uploader/uploader",
+    "mp-toptips":"weui-miniprogram/toptips/toptips",
+    "mp-icon": "weui-miniprogram/icon/icon",
+    "mp-halfScreenDialog": "weui-miniprogram/half-screen-dialog/half-screen-dialog",
+    "mp-slideview": "weui-miniprogram/slideview/slideview"
+  }
+}

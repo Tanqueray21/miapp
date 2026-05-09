@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "综合防疫",
+  "usingComponents": {
+    "mp-icon": "weui-miniprogram/icon/icon",
+    "ep-daily-item":"/components/ep-daily-item/ep-daily-item"
+  }
+}

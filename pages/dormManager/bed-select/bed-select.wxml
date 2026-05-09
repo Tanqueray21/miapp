@@ -1,0 +1,14 @@
+<l-loading id="linLoading" l-container-class="l-container" bg-color="#f3f3f3" z-index="776" opacity="1"
+  show="{{showLoading}}" full-screen="{{true}}" type="flip">
+</l-loading>
+<l-radio-group current="{{selectBed}}" none-checked="{{true}}" bind:linchange="onBedSelect">
+  <l-radio wx:for="{{bedList}}" wx:key="BED_ID" key="{{item.BED_ID}}" disabled="{{item.BED_STATUS}}" placement="right">
+    <text wx:if="{{item.BED_STATUS==='3'||item.BED_STATUS==='4'||item.BED_STATUS==='5'||item.BED_STATUS==='6'||item.BED_STATUS==='7'||item.BED_STATUS==='8'}}">{{item.BED_NAME}}号床 已占用</text>
+    <text wx:if="{{item.BED_STATUS==='1'||item.BED_STATUS==='2'}}">{{item.BED_NAME}}号床 不可用</text>
+    <text wx:if="{{!item.BED_STATUS}}">{{item.BED_NAME}}号床</text>
+  </l-radio>
+</l-radio-group>
+<view class="submit">
+  <l-button bind:lintap="submit" width="600" style="margin-top:30rpx" size="large" disabled="{{!selectBed}}">确定
+  </l-button>
+</view>

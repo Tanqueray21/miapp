@@ -1,0 +1,99 @@
+/* pages/epidemic/outing/outing.wxss */
+page,
+.page,
+.page__bd{
+    height: 100%;
+}
+.page__bd{
+    padding-bottom: 0;
+}
+.weui-tab__content{
+    padding-top: 25rpx;
+    text-align: center;
+}
+.nav-item{
+  padding: 0;
+  font-size: 28rpx;
+  line-height: 60rpx;
+}
+.nav-item-on{
+  color:#108ee9;
+  border-bottom: 3rpx solid #108ee9;
+}
+.tab-content{
+  display: block;
+}
+.add-item{
+  width: 640rpx;
+  height: 280rpx;
+  background-color: #fff;
+  margin: 30rpx 55rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid #dbdbdb;
+  border-radius: 24rpx;
+}
+.switch-title{
+  text-align: left;
+  margin: 0 50rpx;
+  font-weight: bold;
+  color:#887d9b ;
+  line-height: 30rpx;
+}
+.switch-title .icon{
+  margin-right: 10rpx;
+}
+.btns{
+  text-align: left;
+}
+.new-out-btn{
+  margin: auto 50rpx;
+  background-color:#2a82e4 !important;
+  font-size: 28rpx !important;
+}
+
+.process{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 25rpx ;
+}
+.process-approver{
+  font-size: 24rpx;
+  color: #000;
+}
+.process-remark{
+  font-size: 24rpx;
+  color:grey;
+  text-align: left;
+  margin: 0 25rpx ;
+}
+
+.tag{
+  border-radius: 8rpx;
+  padding: 10rpx;
+  font-size: 24rpx;
+  margin-right: 40rpx;
+  font-size: 28rpx;
+}
+.warn-col-tag{
+  color: #d43030 !important;
+  background-color:#fef0f0 ;
+  border: 1rpx solid #fde2e2;
+}
+.ongoing-col-tag{
+  color: #409eff !important;
+  background-color:#ecf5ff ;
+  border: 1rpx solid #d9ecff;
+}
+.green-col-tag{
+  color: #67c23a !important;
+  background-color:#f0f9eb ;
+  border: 1rpx solid #e1f3d8;
+}
+.grey-col-tag{
+  color: #909399 !important;
+  background-color:#f4f4f5 ;
+  border: 1rpx solid #e9e9eb;
+}

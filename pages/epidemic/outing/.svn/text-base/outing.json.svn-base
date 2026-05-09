@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "防疫中心",
+  "usingComponents": {
+    "mp-icon": "weui-miniprogram/icon/icon",
+    "ep-list-item":"/components/ep-list-item/ep-list-item",
+    "ep-backlist-item":"/components/ep-backlist-item/ep-backlist-item",
+    "ep-backworklist-item":"/components/ep-backworklist-item/ep-backworklist-item",
+    "ep-daily-item":"/components/ep-daily-item/ep-daily-item",
+    "ep-stafflist-item":"/components/ep-stafflist-item/ep-stafflist-item",
+    "mp-dialog": "weui-miniprogram/dialog/dialog"
+  }
+}
